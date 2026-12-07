@@ -1,4 +1,7 @@
 import { MemberCard } from "@/components/member-card"
+import { prisma } from "@/lib/prisma"
+
+export const dynamic = "force-dynamic"
 
 const members = [
   {
@@ -41,7 +44,22 @@ export const metadata = {
   description: "Meet the amazing members of NaisUS Family",
 }
 
-export default function MembersPage() {
+export default async function MembersPage() {
+  let dynamicMembers: Awaited<ReturnType<typeof prisma.member.findMany>> = []
+  let membersManaged = false
+  try {
+    const [records, profile] = await Promise.all([
+      prisma.member.findMany({ orderBy: { sortOrder: "asc" } }),
+      prisma.siteProfile.findUnique({ where: { id: 1 } }),
+    ])
+    dynamicMembers = records
+    membersManaged = profile?.membersManaged || false
+  } catch {}
+  const visibleMembers = (membersManaged || dynamicMembers.length) ? dynamicMembers.map((member) => ({
+    id: String(member.id), name: member.name, role: member.role, bio: member.bio,
+    avatar: member.avatar || undefined,
+    social: (() => { try { return JSON.parse(member.social || "{}") } catch { return {} } })(),
+  })) : members
   return (
     <div className="container py-12">
       <div className="mb-12 text-center">
@@ -52,7 +70,7 @@ export default function MembersPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {members.map((member) => (
+        {visibleMembers.map((member) => (
           <MemberCard key={member.id} member={member} />
         ))}
       </div>

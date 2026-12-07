@@ -7,9 +7,7 @@ export async function GET(
 ) {
   try {
     const params = await context.params
-    const post = await prisma.post.findUnique({
-      where: { slug: params.slug },
-    })
+    const post = await prisma.post.findFirst({ where: { slug: params.slug, status: "published" } })
 
     if (!post) {
       return NextResponse.json(

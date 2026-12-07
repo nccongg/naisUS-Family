@@ -1,6 +1,8 @@
 import { BlogCard } from "@/components/blog-card"
 import { prisma } from "@/lib/prisma"
 
+export const dynamic = "force-dynamic"
+
 export const metadata = {
   title: "Blog - NaisUS Family",
   description: "Read our latest blog posts about tech, life, and everything in between",
@@ -9,6 +11,7 @@ export const metadata = {
 async function getPosts() {
   try {
     const posts = await prisma.post.findMany({
+      where: { status: "published" },
       orderBy: { createdAt: "desc" },
     })
     return posts

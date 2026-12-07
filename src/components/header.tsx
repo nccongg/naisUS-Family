@@ -75,6 +75,7 @@ export function Header() {
           >
             Blog
           </Link>
+          <Link href="/vlogs" className="text-sm font-medium transition-colors hover:text-primary">Vlogs</Link>
           <Link 
             href="/tech" 
             className="text-sm font-medium transition-colors hover:text-primary"
@@ -155,6 +156,7 @@ export function Header() {
             >
               Blog
             </Link>
+            <Link href="/vlogs" className="block text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Vlogs</Link>
             <Link 
               href="/tech" 
               className="block text-sm font-medium"

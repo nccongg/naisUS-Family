@@ -107,6 +107,10 @@ The project uses Prisma with SQLite by default. To switch to PostgreSQL:
 - **SQLite**: Works out of the box for development
 - **PostgreSQL (Neon)**: For production, update DATABASE_URL in Vercel environment variables
 
+### Admin dashboard
+
+See [ADMIN_SETUP.md](./ADMIN_SETUP.md) for configuring the single-admin login, setting up the database, and using `/admin/login` to manage posts, vlogs, members, and the public site profile.
+
 ## License
 
 Made with ❤️ & 110% effort by NaisUS Family

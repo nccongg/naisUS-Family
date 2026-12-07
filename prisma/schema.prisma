@@ -16,8 +16,42 @@ model Post {
   slug      String   @unique
   content   String
   excerpt   String?
+  status    String   @default("published")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Vlog {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String?
+  videoUrl    String
+  thumbnail   String?
+  status      String   @default("draft")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Member {
+  id        Int      @id @default(autoincrement())
+  name      String
+  role      String
+  bio       String
+  avatar    String?
+  social    String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteProfile {
+  id          Int      @id @default(1)
+  displayName String   @default("NaisUS Family")
+  bio         String   @default("")
+  avatar      String?
+  membersManaged Boolean @default(false)
+  updatedAt   DateTime @updatedAt
 }
 
 model Message {

@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma"
 import ReactMarkdown from "react-markdown"
 import { ShareButtons } from "@/components/share-buttons"
 
+export const dynamic = "force-dynamic"
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   try {
     const { slug } = await params
@@ -10,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       where: { slug },
     })
 
-    if (!post) {
+    if (!post || post.status !== "published") {
       return {
         title: "Post Not Found",
       }
@@ -29,9 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 async function getPost(slug: string) {
   try {
-    const post = await prisma.post.findUnique({
-      where: { slug },
-    })
+    const post = await prisma.post.findFirst({ where: { slug, status: "published" } })
     return post
   } catch (error) {
     return null
@@ -43,6 +43,7 @@ async function getRelatedPosts(currentSlug: string) {
     const posts = await prisma.post.findMany({
       where: {
         slug: { not: currentSlug },
+        status: "published",
       },
       take: 3,
       orderBy: { createdAt: "desc" },

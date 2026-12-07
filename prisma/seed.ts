@@ -241,6 +241,16 @@ jobs:
     })
   }
 
+  const members = [
+    { id: 1, name: "C", role: "Head of intern - Full Snake Development", bio: "Xếp của các loại intern. Chuyên viết code như rắn bò, nhưng code vẫn chạy được... đôi khi.", avatar: "/images/members/meme-rong-3-dau.jpg", social: { tiktok: "https://tiktok.com", facebook: "https://facebook.com" }, sortOrder: 1 },
+    { id: 2, name: "N", role: "Intern lắc cắc - Content Engineer", bio: "Chuyên tạo content nhưng đôi khi content tạo ra chính mình cũng không hiểu.", avatar: "/images/members/meme-rong-3-dau.jpg", social: { instagram: "https://instagram.com", youtube: "https://youtube.com" }, sortOrder: 2 },
+    { id: 3, name: "H", role: "HR-Designer - Thư kí intern", bio: "Làm HR, làm Designer, làm Thư kí... tất cả đều ở mức intern nhưng vẫn hoàn thành tốt công việc.", avatar: "/images/members/meme-rong-3-dau.jpg", social: { tiktok: "https://tiktok.com", instagram: "https://instagram.com" }, sortOrder: 3 },
+  ]
+  for (const member of members) {
+    await prisma.member.upsert({ where: { id: member.id }, update: {}, create: { ...member, social: JSON.stringify(member.social) } })
+  }
+  await prisma.siteProfile.upsert({ where: { id: 1 }, update: {}, create: { id: 1, displayName: "NaisUS Family", bio: "Một gia đình tech nhưng gà :))))" } })
+
   console.log('Seeding completed!')
 }
 

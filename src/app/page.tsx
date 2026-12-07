@@ -6,9 +6,12 @@ import { MemberCarousel } from "@/components/member-carousel"
 import { Music, Users } from "lucide-react"
 import { prisma } from "@/lib/prisma"
 
+export const dynamic = "force-dynamic"
+
 async function getFeaturedPosts() {
   try {
     const posts = await prisma.post.findMany({
+      where: { status: "published" },
       take: 6,
       orderBy: { createdAt: "desc" },
     })
@@ -16,6 +19,10 @@ async function getFeaturedPosts() {
   } catch (error) {
     return []
   }
+}
+
+async function getSiteProfile() {
+  try { return await prisma.siteProfile.findUnique({ where: { id: 1 } }) } catch { return null }
 }
 
 const members = [
@@ -55,7 +62,14 @@ const members = [
 ]
 
 export default async function HomePage() {
-  const featuredPosts = await getFeaturedPosts()
+  const [featuredPosts, siteProfile, dbMembers] = await Promise.all([
+    getFeaturedPosts(), getSiteProfile(), prisma.member.findMany({ orderBy: { sortOrder: "asc" } }).catch(() => []),
+  ])
+  const homeMembers = (siteProfile?.membersManaged || dbMembers.length) ? dbMembers.map((member) => ({
+    id: String(member.id), name: member.name, role: member.role, bio: member.bio,
+    avatar: member.avatar || undefined,
+    social: (() => { try { return JSON.parse(member.social || "{}") } catch { return {} } })(),
+  })) : members
 
   return (
     <div>
@@ -74,13 +88,13 @@ export default async function HomePage() {
           </div>
           
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-            We Are <span className="text-primary">NaisUS Family</span>
+            We Are <span className="text-primary">{siteProfile?.displayName || "NaisUS Family"}</span>
             <br />
             <span className="text-3xl md:text-5xl">Effort 110%, Chaos 200%.</span>
           </h1>
           
           <p className="text-xl text-muted-foreground max-w-2xl">
-            Một gia đình tech nhưng gà :))))
+            {siteProfile?.bio || "Một gia đình tech nhưng gà :))))"}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
@@ -103,6 +117,11 @@ export default async function HomePage() {
       {/* Intro Section */}
       <section className="container py-12">
         <div className="max-w-3xl mx-auto text-center">
+          {siteProfile?.avatar && (
+            <div className="relative mx-auto mb-6 h-20 w-20 overflow-hidden rounded-full border border-border">
+              <Image src={siteProfile.avatar} alt={siteProfile.displayName} fill className="object-cover" unoptimized />
+            </div>
+          )}
           <p className="text-lg leading-relaxed text-muted-foreground">
             Chào mừng đến với NaisUS Family! Chúng tôi là bố của các bạn, các bạn là con của chúng tôi. Trong mindset của chúng tôi, chúng tôi luôn đặt chúng tôi ở trên tất cả mọi người, tức là chúng tôi dell sợ thằng nào hết. Trên thế giới này được mấy thg dev hít đất được 100 cái, nên chúng tôi là số 1.
           </p>
@@ -140,7 +159,7 @@ export default async function HomePage() {
             <Link href="/members">View All →</Link>
           </Button>
         </div>
-        <MemberCarousel members={members} autoPlayInterval={4000} />
+        <MemberCarousel members={homeMembers} autoPlayInterval={4000} />
       </section>
 
       {/* CTA Section */}
