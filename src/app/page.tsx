@@ -67,7 +67,7 @@ export default async function HomePage() {
   ])
   const homeMembers = (siteProfile?.membersManaged || dbMembers.length) ? dbMembers.map((member) => ({
     id: String(member.id), name: member.name, role: member.role, bio: member.bio,
-    avatar: member.avatar || undefined,
+    avatar: member.avatar || undefined, cvUrl: member.cvUrl || undefined,
     social: (() => { try { return JSON.parse(member.social || "{}") } catch { return {} } })(),
   })) : members
 

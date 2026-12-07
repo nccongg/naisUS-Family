@@ -39,6 +39,7 @@ model Member {
   role      String
   bio       String
   avatar    String?
+  cvUrl     String?
   social    String?
   sortOrder Int      @default(0)
   createdAt DateTime @default(now())

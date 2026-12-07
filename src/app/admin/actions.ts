@@ -92,7 +92,7 @@ export async function saveMember(form: FormData) {
     const url = safeUrl(text(form, `social_${network}`))
     if (url) social[network] = url
   }
-  const data = { name, role, bio, avatar: safeImage(text(form, "avatar")), social: JSON.stringify(social), sortOrder: Number(form.get("sortOrder") || 0) }
+  const data = { name, role, bio, avatar: safeImage(text(form, "avatar")), cvUrl: safeImage(text(form, "cvUrl")), social: JSON.stringify(social), sortOrder: Number(form.get("sortOrder") || 0) }
   if (id) await prisma.member.update({ where: { id }, data })
   else await prisma.member.create({ data })
   await prisma.siteProfile.upsert({ where: { id: 1 }, update: { membersManaged: true }, create: { id: 1, membersManaged: true } })

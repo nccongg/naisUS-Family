@@ -11,6 +11,7 @@ interface Member {
   role: string
   bio: string
   avatar?: string
+  cvUrl?: string
   social?: {
     tiktok?: string
     facebook?: string

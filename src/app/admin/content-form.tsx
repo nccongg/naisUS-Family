@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { savePost, saveVlog, saveMember } from "./actions"
 
-type ContentItem = { id: number; title?: string; slug?: string; content?: string; excerpt?: string | null; description?: string | null; videoUrl?: string; thumbnail?: string | null; status?: string; name?: string; role?: string; bio?: string; avatar?: string | null; social?: string | null; sortOrder?: number }
+type ContentItem = { id: number; title?: string; slug?: string; content?: string; excerpt?: string | null; description?: string | null; videoUrl?: string; thumbnail?: string | null; status?: string; name?: string; role?: string; bio?: string; avatar?: string | null; cvUrl?: string | null; social?: string | null; sortOrder?: number }
 
 export function PostForm({ item }: { item?: ContentItem }) {
   return <form action={savePost} className="space-y-5"><input type="hidden" name="id" value={item?.id || ""} />
@@ -37,6 +37,7 @@ export function MemberForm({ item }: { item?: ContentItem }) {
     <Field label="Role" name="role" defaultValue={item?.role} required />
     <label className="block space-y-2 text-sm">Bio<Textarea name="bio" defaultValue={item?.bio || ""} rows={5} required /></label>
     <Field label="Avatar URL" name="avatar" defaultValue={item?.avatar || ""} placeholder="/images/members/name.jpg" />
+    <Field label="CV link (optional)" name="cvUrl" defaultValue={item?.cvUrl || ""} placeholder="https://... or /files/name-cv.pdf" />
     <fieldset className="grid gap-4 rounded-lg border border-border p-4 md:grid-cols-2"><legend className="px-2 text-sm font-medium">Social links (optional)</legend>
       <Field label="TikTok URL" name="social_tiktok" type="url" defaultValue={social.tiktok || ""} placeholder="https://tiktok.com/@name" />
       <Field label="Facebook URL" name="social_facebook" type="url" defaultValue={social.facebook || ""} placeholder="https://facebook.com/name" />

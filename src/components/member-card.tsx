@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { Facebook, Instagram, Youtube, Music } from "lucide-react"
+import { Facebook, Instagram, Youtube, Music, FileText } from "lucide-react"
 import Image from "next/image"
 
 interface Member {
@@ -9,6 +9,7 @@ interface Member {
   role: string
   bio: string
   avatar?: string
+  cvUrl?: string
   social?: {
     tiktok?: string
     facebook?: string
@@ -135,6 +136,11 @@ export function MemberCard({ member }: MemberCardProps) {
               </a>
             )}
           </div>
+        )}
+        {member.cvUrl && (
+          <a href={member.cvUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+            <FileText className="h-4 w-4" /> View CV
+          </a>
         )}
       </CardContent>
     </Card>
