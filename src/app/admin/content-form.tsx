@@ -30,12 +30,19 @@ export function VlogForm({ item }: { item?: ContentItem }) {
 }
 
 export function MemberForm({ item }: { item?: ContentItem }) {
+  let social: Record<string, string> = {}
+  try { social = JSON.parse(item?.social || "{}") } catch {}
   return <form action={saveMember} className="space-y-5"><input type="hidden" name="id" value={item?.id || ""} />
     <Field label="Name" name="name" defaultValue={item?.name} required />
     <Field label="Role" name="role" defaultValue={item?.role} required />
     <label className="block space-y-2 text-sm">Bio<Textarea name="bio" defaultValue={item?.bio || ""} rows={5} required /></label>
     <Field label="Avatar URL" name="avatar" defaultValue={item?.avatar || ""} placeholder="/images/members/name.jpg" />
-    <label className="block space-y-2 text-sm">Social links (JSON)<Textarea name="social" defaultValue={item?.social || "{}"} rows={3} /><span className="text-muted-foreground">Example: {'{"youtube":"https://youtube.com/@name"}'}</span></label>
+    <fieldset className="grid gap-4 rounded-lg border border-border p-4 md:grid-cols-2"><legend className="px-2 text-sm font-medium">Social links (optional)</legend>
+      <Field label="TikTok URL" name="social_tiktok" type="url" defaultValue={social.tiktok || ""} placeholder="https://tiktok.com/@name" />
+      <Field label="Facebook URL" name="social_facebook" type="url" defaultValue={social.facebook || ""} placeholder="https://facebook.com/name" />
+      <Field label="Instagram URL" name="social_instagram" type="url" defaultValue={social.instagram || ""} placeholder="https://instagram.com/name" />
+      <Field label="YouTube URL" name="social_youtube" type="url" defaultValue={social.youtube || ""} placeholder="https://youtube.com/@name" />
+    </fieldset>
     <Field label="Display order" name="sortOrder" type="number" defaultValue={String(item?.sortOrder ?? 0)} />
     <div className="flex gap-3"><Button>Save member</Button><Button asChild variant="outline"><Link href="/admin">Cancel</Link></Button></div>
   </form>

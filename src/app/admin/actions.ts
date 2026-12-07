@@ -87,8 +87,11 @@ export async function saveMember(form: FormData) {
   const role = text(form, "role")
   const bio = text(form, "bio")
   if (!name || !role || !bio) throw new Error("Name, role, and bio are required")
-  let social: Record<string, string> = {}
-  try { social = JSON.parse(text(form, "social") || "{}") } catch { throw new Error("Social links must be valid JSON") }
+  const social: Record<string, string> = {}
+  for (const network of ["tiktok", "facebook", "instagram", "youtube"]) {
+    const url = safeUrl(text(form, `social_${network}`))
+    if (url) social[network] = url
+  }
   const data = { name, role, bio, avatar: safeImage(text(form, "avatar")), social: JSON.stringify(social), sortOrder: Number(form.get("sortOrder") || 0) }
   if (id) await prisma.member.update({ where: { id }, data })
   else await prisma.member.create({ data })

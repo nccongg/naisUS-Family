@@ -15,19 +15,24 @@ export function LoginForm() {
     setBusy(true)
     setError("")
     const password = new FormData(event.currentTarget).get("password")
-    const response = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    })
-    const result = await response.json()
-    setBusy(false)
-    if (!response.ok) {
-      setError(result.error || "Could not sign in")
-      return
+    try {
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      })
+      const result = await response.json()
+      if (!response.ok) {
+        setError(result.error || "Could not sign in")
+        return
+      }
+      router.replace("/admin")
+      router.refresh()
+    } catch {
+      setError("Could not connect. Please try again.")
+    } finally {
+      setBusy(false)
     }
-    router.replace("/admin")
-    router.refresh()
   }
 
   return (

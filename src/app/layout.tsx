@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
 import { Inter, Lexend } from "next/font/google"
 import "./globals.css"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
+import { SiteShell } from "@/components/site-shell"
 
 const inter = Inter({ 
   subsets: ["latin"],
@@ -31,9 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${lexend.variable}`}>
       <body className="font-sans antialiased">
-        <Header />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   )
