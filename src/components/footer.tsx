@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Facebook, Instagram, Youtube, Music, Mail } from "lucide-react"
+import { Facebook, Instagram, Youtube, Music, Mail, Terminal } from "lucide-react"
 import { DEFAULT_SITE_SOCIAL, type SiteSocialLinks } from "@/lib/site-profile"
 
 const SOCIAL_NETWORKS = [
@@ -14,32 +14,48 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
     const href = social[network.key]
     return href ? [{ ...network, href }] : []
   })
+
   return (
-    <footer className="border-t border-border bg-card/50">
-      <div className="container py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Column 1 - About */}
-          <div>
-            <h3 className="font-semibold mb-4">About</h3>
-            <ul className="space-y-2 text-sm">
+    <footer className="relative border-t border-white/[0.08] bg-[#141418]/90 backdrop-blur">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+      />
+      <div className="container py-14">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {/* Column 1 - Brand & Explore */}
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1 font-mono text-xs text-primary">
+              <Terminal className="h-3.5 w-3.5" />
+              naisus.family
+            </div>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Effort 110%, Chaos 200%. Một gia đình tech nhưng gà — build đồ vui, viết blog dạo và nhận vibe.
+            </p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground">
               <li>
                 <Link href="/" className="hover:text-primary transition-colors">
-                  About Us
+                  /home
                 </Link>
               </li>
               <li>
                 <Link href="/members" className="hover:text-primary transition-colors">
-                  Members
+                  /members
                 </Link>
               </li>
               <li>
                 <Link href="/blog" className="hover:text-primary transition-colors">
-                  Blog
+                  /blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/vlogs" className="hover:text-primary transition-colors">
+                  /vlogs
                 </Link>
               </li>
               <li>
                 <Link href="/tech" className="hover:text-primary transition-colors">
-                  Tech Corner
+                  /tech
                 </Link>
               </li>
             </ul>
@@ -47,20 +63,24 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
 
           {/* Column 2 - Social */}
           <div>
-            <h3 className="font-semibold mb-4">Social</h3>
-            <ul className="space-y-2">
-              {socialLinks.map((social) => {
-                const Icon = social.icon
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              {"// Social"}
+            </h3>
+            <ul className="space-y-2.5">
+              {socialLinks.map((item) => {
+                const Icon = item.icon
                 return (
-                  <li key={social.key}>
+                  <li key={item.key}>
                     <a
-                      href={social.href}
+                      href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center space-x-2 text-sm hover:text-primary transition-colors"
+                      className="inline-flex items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
-                      <Icon className="h-4 w-4" />
-                      <span>{social.label}</span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-card/60">
+                        <Icon className="h-3.5 w-3.5" />
+                      </span>
+                      <span>{item.label}</span>
                     </a>
                   </li>
                 )
@@ -70,8 +90,10 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
 
           {/* Column 3 - Policies */}
           <div>
-            <h3 className="font-semibold mb-4">Policies</h3>
-            <ul className="space-y-2 text-sm">
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              {"// Policies"}
+            </h3>
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li>
                 <Link href="/privacy" className="hover:text-primary transition-colors">
                   Privacy Policy
@@ -92,7 +114,7 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
                   Community Guidelines
                 </Link>
               </li>
-              <li className="text-xs text-muted-foreground italic">
+              <li className="pt-1 font-mono text-xs italic text-primary/80">
                 &quot;110% Effort Compliance&quot; (meme)
               </li>
             </ul>
@@ -100,35 +122,38 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
 
           {/* Column 4 - Contact */}
           <div>
-            <h3 className="font-semibold mb-4">Contact</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a
-                  href="mailto:contact@naisus.family"
-                  className="flex items-center space-x-2 hover:text-primary transition-colors"
-                >
-                  <Mail className="h-4 w-4" />
-                  <span>contact@naisus.family</span>
-                </a>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-primary transition-colors">
-                  Feedback Form
-                </Link>
-              </li>
-              <li className="text-xs text-muted-foreground italic">
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              {"// Contact"}
+            </h3>
+            <div className="space-y-3 rounded-2xl border border-white/10 bg-card/40 p-4">
+              <a
+                href="mailto:contact@naisus.family"
+                className="flex items-center gap-2 text-sm text-foreground transition-colors hover:text-primary"
+              >
+                <Mail className="h-4 w-4 text-primary" />
+                <span>contact@naisus.family</span>
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex items-center text-xs font-mono text-primary hover:underline"
+              >
+                Open Feedback Form →
+              </Link>
+              <p className="text-xs italic text-muted-foreground">
                 &quot;Report bugs — chúng tôi sẽ sửa… sớm thôi.&quot;
-              </li>
-            </ul>
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
-          <p>© 2025 NaisUS Family — Made with ❤️ & 110% effort.</p>
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} NaisUS Family — Made with ❤️ & 110% effort.</p>
+          <p className="font-mono text-[11px] text-muted-foreground/80">
+            STATUS: <span className="text-primary">ONLINE</span> · VIBE_CHECK: PASSED
+          </p>
         </div>
       </div>
     </footer>
   )
 }
-

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Lexend } from "next/font/google"
+import { Inter, JetBrains_Mono, Lexend } from "next/font/google"
 import "./globals.css"
 import { SiteShell } from "@/components/site-shell"
 import { getSiteProfile, parseSiteSocial } from "@/lib/site-profile"
@@ -12,6 +12,11 @@ const inter = Inter({
 const lexend = Lexend({ 
   subsets: ["latin"],
   variable: "--font-lexend",
+})
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
 })
 
 export const metadata: Metadata = {
@@ -31,7 +36,7 @@ export default async function RootLayout({
   const siteProfile = await getSiteProfile()
   const socialLinks = parseSiteSocial(siteProfile?.social)
   return (
-    <html lang="en" className={`${inter.variable} ${lexend.variable}`}>
+    <html lang="en" className={`${inter.variable} ${lexend.variable} ${mono.variable}`}>
       <body className="font-sans antialiased">
         <SiteShell social={socialLinks}>{children}</SiteShell>
       </body>

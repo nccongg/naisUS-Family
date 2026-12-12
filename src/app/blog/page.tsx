@@ -1,5 +1,6 @@
-import { BlogCard } from "@/components/blog-card"
 import { prisma } from "@/lib/prisma"
+import { PageHeroHeader } from "@/components/cyber-bento"
+import { BlogGrid } from "@/components/blog-grid"
 
 export const dynamic = "force-dynamic"
 
@@ -10,12 +11,11 @@ export const metadata = {
 
 async function getPosts() {
   try {
-    const posts = await prisma.post.findMany({
+    return await prisma.post.findMany({
       where: { status: "published" },
       orderBy: { createdAt: "desc" },
     })
-    return posts
-  } catch (error) {
+  } catch {
     return []
   }
 }
@@ -25,25 +25,13 @@ export default async function BlogPage() {
 
   return (
     <div className="container py-12">
-      <div className="mb-12 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">Blog</h1>
-        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Những bài viết về tech, cuộc sống, và đôi khi là những thứ không liên quan gì cả
-        </p>
-      </div>
-
-      {posts.length === 0 ? (
-        <div className="text-center py-12">
-          <p className="text-muted-foreground">Chưa có bài viết nào. Đang viết... sớm thôi!</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {posts.map((post) => (
-            <BlogCard key={post.id} post={post} />
-          ))}
-        </div>
-      )}
+      <PageHeroHeader
+        eyebrow="FIELD NOTES"
+        title="Blog"
+        description="Những bài viết về tech, cuộc sống, và đôi khi là những thứ không liên quan gì cả."
+        badge={`${posts.length} published`}
+      />
+      <BlogGrid posts={posts} />
     </div>
   )
 }
-

@@ -1,7 +1,10 @@
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import ReactMarkdown from "react-markdown"
+import { ArrowLeft, ArrowUpRight, Calendar, Clock } from "lucide-react"
 import { ShareButtons } from "@/components/share-buttons"
+import { SpotlightCard } from "@/components/cyber-bento"
 
 export const dynamic = "force-dynamic"
 
@@ -22,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: `${post.title} - NaisUS Family Blog`,
       description: post.excerpt || post.title,
     }
-  } catch (error) {
+  } catch {
     return {
       title: "Post Not Found",
     }
@@ -31,16 +34,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 async function getPost(slug: string) {
   try {
-    const post = await prisma.post.findFirst({ where: { slug, status: "published" } })
-    return post
-  } catch (error) {
+    return await prisma.post.findFirst({ where: { slug, status: "published" } })
+  } catch {
     return null
   }
 }
 
 async function getRelatedPosts(currentSlug: string) {
   try {
-    const posts = await prisma.post.findMany({
+    return await prisma.post.findMany({
       where: {
         slug: { not: currentSlug },
         status: "published",
@@ -48,16 +50,14 @@ async function getRelatedPosts(currentSlug: string) {
       take: 3,
       orderBy: { createdAt: "desc" },
     })
-    return posts
-  } catch (error) {
+  } catch {
     return []
   }
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const post = await getPost(slug)
-  const relatedPosts = await getRelatedPosts(slug)
+  const [post, relatedPosts] = await Promise.all([getPost(slug), getRelatedPosts(slug)])
 
   if (!post) {
     notFound()
@@ -68,49 +68,90 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     month: "long",
     day: "numeric",
   })
+  const wordCount = post.content.trim().split(/\s+/).filter(Boolean).length
+  const readingMinutes = Math.max(1, Math.ceil(wordCount / 200))
 
   return (
-    <div className="container py-12 max-w-4xl">
-      <article>
-        <header className="mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{post.title}</h1>
-          <div className="flex items-center justify-between text-sm text-muted-foreground">
-            <time dateTime={post.createdAt.toISOString()}>
-              {formattedDate}
-            </time>
-            <div className="flex items-center space-x-2">
-              <span>By NaisUS Family</span>
-            </div>
+    <div className="container max-w-4xl py-12">
+      <Link
+        href="/blog"
+        className="mb-6 inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-primary"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        Back to Blog
+      </Link>
+
+      <article className="space-y-8">
+        <header className="rounded-3xl border border-white/10 bento-surface p-8 md:p-10">
+          <div className="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-primary">
+              <Calendar className="h-3.5 w-3.5" />
+              <time dateTime={post.createdAt.toISOString()}>{formattedDate}</time>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-background/50 px-3 py-1">
+              <Clock className="h-3.5 w-3.5" />
+              {readingMinutes} min read
+            </span>
+            <span>By NaisUS Family</span>
           </div>
+          <h1 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
+            {post.title}
+          </h1>
+          {post.excerpt && (
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+              {post.excerpt}
+            </p>
+          )}
         </header>
 
-        <div className="prose prose-lg max-w-none mb-12">
-          <ReactMarkdown>{post.content}</ReactMarkdown>
+        <div className="rounded-3xl border border-white/10 bento-surface p-7 md:p-10">
+          <div className="prose prose-lg max-w-none">
+            <ReactMarkdown>{post.content}</ReactMarkdown>
+          </div>
         </div>
 
-        <div className="border-t pt-8 mb-12">
-          <h3 className="text-lg font-semibold mb-4">Share this post</h3>
-          <ShareButtons title={post.title} />
-        </div>
+        <SpotlightCard className="p-6 md:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">
+                {"// SHARE"}
+              </p>
+              <h3 className="font-display text-lg font-bold">Share this post</h3>
+            </div>
+            <ShareButtons title={post.title} />
+          </div>
+        </SpotlightCard>
       </article>
 
       {relatedPosts.length > 0 && (
-        <section className="border-t pt-12">
-          <h2 className="text-2xl font-bold mb-6">Related Posts</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section className="mt-14 space-y-6">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider text-primary">
+              {"// MORE TO READ"}
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-bold">Related Posts</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {relatedPosts.map((relatedPost) => (
-              <div key={relatedPost.id} className="border rounded-lg p-4 hover:shadow-md transition-shadow">
-                <h3 className="font-semibold mb-2">
-                  <a href={`/blog/${relatedPost.slug}`} className="hover:text-primary">
-                    {relatedPost.title}
-                  </a>
-                </h3>
-                {relatedPost.excerpt && (
-                  <p className="text-sm text-muted-foreground line-clamp-2">
-                    {relatedPost.excerpt}
-                  </p>
-                )}
-              </div>
+              <Link key={relatedPost.id} href={`/blog/${relatedPost.slug}`} className="block h-full">
+                <SpotlightCard zoom className="h-full p-5">
+                  <div className="flex h-full flex-col justify-between gap-3">
+                    <div>
+                      <h3 className="font-display font-semibold transition-colors group-hover:text-primary line-clamp-2">
+                        {relatedPost.title}
+                      </h3>
+                      {relatedPost.excerpt && (
+                        <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
+                          {relatedPost.excerpt}
+                        </p>
+                      )}
+                    </div>
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-primary">
+                      Read more <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </SpotlightCard>
+              </Link>
             ))}
           </div>
         </section>
@@ -118,4 +159,3 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     </div>
   )
 }
-

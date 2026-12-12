@@ -1,7 +1,6 @@
-import Link from "next/link"
-import { Card, CardContent } from "@/components/ui/card"
-import { Facebook, Instagram, Youtube, Music, FileText } from "lucide-react"
 import Image from "next/image"
+import { Facebook, Instagram, Youtube, Music, FileText } from "lucide-react"
+import { SpotlightCard } from "@/components/cyber-bento"
 
 interface Member {
   id: string
@@ -26,135 +25,122 @@ interface MemberCardProps {
 
 export function MemberCard({ member, footer, hoverEffect = true }: MemberCardProps) {
   // Nếu là ảnh rồng 3 đầu, cần crop theo vị trí
-  const isDragonImage = member.avatar?.includes('meme-rong-3-dau')
-  
-  // Tính toán vị trí crop cho mỗi đầu rồng
+  const isDragonImage = member.avatar?.includes("meme-rong-3-dau")
+
   const getDragonTransform = () => {
     if (!isDragonImage) return "translateX(0%)"
-    
-    // member.id === "1" -> đầu trái (0%)
-    // member.id === "2" -> đầu giữa (-33.33%)
-    // member.id === "3" -> đầu phải (-66.66%)
     const translateX = member.id === "1" ? "0%" : member.id === "2" ? "-33.33%" : "-66.66%"
-    
     return `translateX(${translateX})`
   }
-  
-  // Điều chỉnh object-position cho từng đầu rồng để hiển thị đúng phần đầu
+
   const getDragonObjectPosition = () => {
     if (!isDragonImage) return "center center"
-    
-    // Điều chỉnh để hiển thị phần đầu rồng, đặc biệt là đầu giữa
-    // Sử dụng vị trí thấp hơn để hiển thị đầy đủ phần đầu
-    if (member.id === "1") {
-      return "left 30%" // Đầu trái - căn ở 30% từ trên
-    } else if (member.id === "2") {
-      return "center 30%" // Đầu giữa - căn ở 30% từ trên
-    } else {
-      return "right 30%" // Đầu phải - căn ở 30% từ trên
-    }
+    if (member.id === "1") return "left 30%"
+    if (member.id === "2") return "center 30%"
+    return "right 30%"
   }
-  
+
+  const socialItems = [
+    { key: "tiktok", href: member.social?.tiktok, Icon: Music, label: "TikTok" },
+    { key: "facebook", href: member.social?.facebook, Icon: Facebook, label: "Facebook" },
+    { key: "instagram", href: member.social?.instagram, Icon: Instagram, label: "Instagram" },
+    { key: "youtube", href: member.social?.youtube, Icon: Youtube, label: "YouTube" },
+  ].filter((item): item is { key: string; href: string; Icon: typeof Music; label: string } => Boolean(item.href))
+
   return (
-    <Card
-      className={`flex flex-col overflow-hidden border-border transition-all duration-300 ${
-        hoverEffect ? "hover:shadow-lg hover:shadow-primary/10 hover:scale-[1.02]" : ""
-      }`}
+    <SpotlightCard
+      zoom={hoverEffect}
+      className="h-full"
     >
-      <div className="relative h-64 w-full bg-card border-b border-border overflow-hidden">
-        {member.avatar ? (
-          isDragonImage ? (
-            <div className="relative w-full h-full overflow-hidden">
-              <div 
-                className="absolute w-[300%] h-full"
-                style={{ transform: getDragonTransform() }}
-              >
-                <Image
-                  src={member.avatar}
-                  alt={member.name}
-                  fill
-                  className="object-cover"
-                  style={{ objectPosition: getDragonObjectPosition() }}
-                  sizes="(max-width: 768px) 100vw, 320px"
-                />
+      <div className="flex h-full flex-col">
+        <div className="relative h-64 w-full overflow-hidden border-b border-white/10 bg-background/60">
+          {member.avatar ? (
+            isDragonImage ? (
+              <div className="relative h-full w-full overflow-hidden">
+                <div
+                  className="absolute h-full w-[300%]"
+                  style={{ transform: getDragonTransform() }}
+                >
+                  <Image
+                    src={member.avatar}
+                    alt={member.name}
+                    fill
+                    className="object-cover"
+                    style={{ objectPosition: getDragonObjectPosition() }}
+                    sizes="(max-width: 768px) 100vw, 320px"
+                    unoptimized
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <Image
+                src={member.avatar}
+                alt={member.name}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                unoptimized
+              />
+            )
           ) : (
-            <Image
-              src={member.avatar}
-              alt={member.name}
-              fill
-              className="object-cover"
-            />
-          )
-        ) : (
-          <div className="flex items-center justify-center h-full text-6xl">
-            {member.name.charAt(0)}
+            <div className="flex h-full items-center justify-center bg-cyber-dots font-display text-6xl font-bold text-primary/70">
+              {member.name.charAt(0)}
+            </div>
+          )}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent"
+          />
+        </div>
+
+        <div className="flex flex-1 flex-col p-6">
+          <div className="mb-2 flex items-start justify-between gap-2">
+            <h3 className="font-display text-xl font-bold tracking-tight">{member.name}</h3>
+            <span className="shrink-0 rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
+              active
+            </span>
+          </div>
+          <p className="mb-3 font-mono text-xs text-primary/90">{member.role}</p>
+          <p className="mb-4 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-3">
+            {member.bio}
+          </p>
+
+          {(socialItems.length > 0 || member.cvUrl) && (
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+              <div className="flex items-center gap-1.5">
+                {socialItems.map(({ key, href, Icon, label }) => (
+                  <a
+                    key={key}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${member.name} ${label}`}
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-background/50 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
+              {member.cvUrl && (
+                <a
+                  href={member.cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1 font-mono text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  CV
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        {footer && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-background/60 px-6 py-3">
+            {footer}
           </div>
         )}
       </div>
-      <CardContent className="flex-1 p-6">
-        <h3 className="text-xl font-bold mb-1">{member.name}</h3>
-        <p className="text-sm text-muted-foreground mb-3 italic">
-          {member.role}
-        </p>
-        <p className="text-sm mb-4 line-clamp-3">{member.bio}</p>
-        {member.social && (
-          <div className="flex items-center space-x-2">
-            {member.social.tiktok && (
-              <a
-                href={member.social.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full hover:bg-card hover:text-primary transition-all duration-200"
-              >
-                <Music className="h-4 w-4" />
-              </a>
-            )}
-            {member.social.facebook && (
-              <a
-                href={member.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full hover:bg-card hover:text-primary transition-all duration-200"
-              >
-                <Facebook className="h-4 w-4" />
-              </a>
-            )}
-            {member.social.instagram && (
-              <a
-                href={member.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full hover:bg-card hover:text-primary transition-all duration-200"
-              >
-                <Instagram className="h-4 w-4" />
-              </a>
-            )}
-            {member.social.youtube && (
-              <a
-                href={member.social.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full hover:bg-card hover:text-primary transition-all duration-200"
-              >
-                <Youtube className="h-4 w-4" />
-              </a>
-            )}
-          </div>
-        )}
-        {member.cvUrl && (
-          <a href={member.cvUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
-            <FileText className="h-4 w-4" /> View CV
-          </a>
-        )}
-      </CardContent>
-      {footer && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-background/40 px-6 py-3">
-          {footer}
-        </div>
-      )}
-    </Card>
+    </SpotlightCard>
   )
 }
-

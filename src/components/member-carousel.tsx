@@ -25,7 +25,7 @@ interface MemberCarouselProps {
   autoPlayInterval?: number
 }
 
-export function MemberCarousel({ members, autoPlayInterval = 3000 }: MemberCarouselProps) {
+export function MemberCarousel({ members, autoPlayInterval = 3500 }: MemberCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
 
@@ -39,123 +39,94 @@ export function MemberCarousel({ members, autoPlayInterval = 3000 }: MemberCarou
     return () => clearInterval(interval)
   }, [isPaused, members.length, autoPlayInterval])
 
-  const goToNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % members.length)
-  }
-
-  const goToPrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + members.length) % members.length)
-  }
-
-  const goToIndex = (index: number) => {
-    setCurrentIndex(index)
-  }
+  const goToNext = () => setCurrentIndex((prev) => (prev + 1) % members.length)
+  const goToPrev = () => setCurrentIndex((prev) => (prev - 1 + members.length) % members.length)
+  const goToIndex = (index: number) => setCurrentIndex(index)
 
   if (members.length === 0) return null
 
-  // Tính toán index cho prev, current, next
-  const getMemberIndex = (offset: number) => {
-    return (currentIndex + offset + members.length) % members.length
-  }
-
+  const getMemberIndex = (offset: number) => (currentIndex + offset + members.length) % members.length
   const prevIndex = getMemberIndex(-1)
   const nextIndex = getMemberIndex(1)
 
   return (
-    <div 
-      className="relative w-full py-8 px-4 flex flex-col items-center"
+    <div
+      className="relative flex w-full flex-col items-center overflow-hidden py-6"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Carousel Container với 3 cards */}
-      <div className="relative h-[500px] w-[500px] flex items-center justify-center">
-        {/* Previous Card (bên trái) */}
-        <div
-          className="absolute left-0 transition-all duration-500 ease-in-out cursor-pointer"
-          style={{
-            transform: 'translateX(-30%) scale(0.85)',
-            opacity: 0.5,
-            zIndex: 1,
-          }}
-          onClick={goToPrev}
-        >
-          <div className="w-[280px] pointer-events-none">
-            <MemberCard member={members[prevIndex]} />
+      {/* Carousel Stage */}
+      <div className="relative flex h-[500px] w-full max-w-[680px] items-center justify-center">
+        {members.length > 1 && (
+          <div
+            className="hidden sm:block absolute left-2 cursor-pointer transition-all duration-500 ease-out"
+            style={{ transform: "scale(0.84)", opacity: 0.45, zIndex: 1 }}
+            onClick={goToPrev}
+          >
+            <div className="pointer-events-none w-[270px]">
+              <MemberCard member={members[prevIndex]} hoverEffect={false} />
+            </div>
           </div>
+        )}
+
+        <div
+          className="relative z-10 w-full max-w-[330px] px-2 transition-all duration-500 ease-out sm:px-0"
+        >
+          <MemberCard member={members[currentIndex]} />
         </div>
 
-        {/* Current Card (ở giữa) */}
-        <div
-          className="absolute transition-all duration-500 ease-in-out"
-          style={{
-            transform: 'scale(1)',
-            opacity: 1,
-            zIndex: 3,
-          }}
-        >
-          <div className="w-[320px]">
-            <MemberCard member={members[currentIndex]} />
+        {members.length > 1 && (
+          <div
+            className="hidden sm:block absolute right-2 cursor-pointer transition-all duration-500 ease-out"
+            style={{ transform: "scale(0.84)", opacity: 0.45, zIndex: 1 }}
+            onClick={goToNext}
+          >
+            <div className="pointer-events-none w-[270px]">
+              <MemberCard member={members[nextIndex]} hoverEffect={false} />
+            </div>
           </div>
-        </div>
-
-        {/* Next Card (bên phải) */}
-        <div
-          className="absolute right-0 transition-all duration-500 ease-in-out cursor-pointer"
-          style={{
-            transform: 'translateX(30%) scale(0.85)',
-            opacity: 0.5,
-            zIndex: 1,
-          }}
-          onClick={goToNext}
-        >
-          <div className="w-[280px] pointer-events-none">
-            <MemberCard member={members[nextIndex]} />
-          </div>
-        </div>
+        )}
       </div>
 
-      {/* Navigation Buttons */}
+      {/* Navigation Controls */}
       {members.length > 1 && (
-        <>
+        <div className="mt-4 flex items-center gap-4">
           <Button
             variant="outline"
             size="icon"
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background border-border shadow-lg"
+            className="h-9 w-9 rounded-full border-white/10 bg-card/70 backdrop-blur hover:border-primary/40 hover:text-primary"
             onClick={goToPrev}
             aria-label="Previous member"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-4 w-4" />
           </Button>
+
+          <div className="flex items-center gap-2">
+            {members.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToIndex(index)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === currentIndex
+                    ? "w-8 bg-primary"
+                    : "w-2 bg-white/20 hover:bg-primary/50"
+                }`}
+                aria-label={`Go to member ${index + 1}`}
+              />
+            ))}
+          </div>
+
           <Button
             variant="outline"
             size="icon"
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background border-border shadow-lg"
+            className="h-9 w-9 rounded-full border-white/10 bg-card/70 backdrop-blur hover:border-primary/40 hover:text-primary"
             onClick={goToNext}
             aria-label="Next member"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4" />
           </Button>
-        </>
-      )}
-
-      {/* Dots Indicator */}
-      {members.length > 1 && (
-        <div className="flex justify-center gap-2 mt-6">
-          {members.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToIndex(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                index === currentIndex
-                  ? "w-8 bg-primary"
-                  : "w-2 bg-border hover:bg-primary/50"
-              }`}
-              aria-label={`Go to member ${index + 1}`}
-            />
-          ))}
         </div>
       )}
     </div>
   )
 }
-

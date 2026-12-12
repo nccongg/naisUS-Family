@@ -1,4 +1,5 @@
 import { MemberCard } from "@/components/member-card"
+import { BentoReveal, PageHeroHeader } from "@/components/cyber-bento"
 import { prisma } from "@/lib/prisma"
 
 export const dynamic = "force-dynamic"
@@ -8,40 +9,40 @@ const members = [
     id: "1",
     name: "C",
     role: "Head of intern - Full Snake Development",
-    bio: "Xếp của các loại intern. Chuyên viết code như rắn bò, nhưng code vẫn chạy được... đôi khi. Có thể debug cả ngày không mệt nhưng mệt khi phải giải thích code cho người khác.",
+    bio: "Xếp của các loại intern. Chuyên viết code như rắn bò, nhưng code vẫn chạy được... đôi khi.",
     avatar: "/images/members/meme-rong-3-dau.jpg",
     social: {
       tiktok: "https://tiktok.com",
       facebook: "https://facebook.com",
-    }
+    },
   },
   {
     id: "2",
     name: "N",
-    role: "Intern lấc cấc - Content Engineer",
-    bio: "Vua còn tent. Chuyên tạo content nhưng đôi khi content tạo ra chính mình cũng không hiểu. Có thể viết cả ngày về một chủ đề mà không ai biết đang viết về cái gì.",
+    role: "Intern lắc cắc - Content Engineer",
+    bio: "Chuyên tạo content nhưng đôi khi content tạo ra chính mình cũng không hiểu.",
     avatar: "/images/members/meme-rong-3-dau.jpg",
     social: {
       instagram: "https://instagram.com",
       youtube: "https://youtube.com",
-    }
+    },
   },
   {
     id: "3",
     name: "H",
     role: "HR-Designer - Thư kí intern",
-    bio: "Job nào cũng intern được blabla. Làm HR, làm Designer, làm Thư kí... tất cả đều ở mức intern nhưng vẫn hoàn thành tốt công việc. Chuyên gia trong việc làm nhiều việc cùng lúc nhưng tất cả đều ở mức... intern.",
+    bio: "Làm HR, làm Designer, làm Thư kí... tất cả đều ở mức intern nhưng vẫn hoàn thành tốt công việc.",
     avatar: "/images/members/meme-rong-3-dau.jpg",
     social: {
       tiktok: "https://tiktok.com",
       instagram: "https://instagram.com",
-    }
+    },
   },
 ]
 
 export const metadata = {
   title: "Members - NaisUS Family",
-  description: "Meet the amazing members of NaisUS Family",
+  description: "Meet the chaos-makers behind NaisUS Family",
 }
 
 export default async function MembersPage() {
@@ -55,26 +56,48 @@ export default async function MembersPage() {
     dynamicMembers = records
     membersManaged = profile?.membersManaged || false
   } catch {}
-  const visibleMembers = (membersManaged || dynamicMembers.length) ? dynamicMembers.map((member) => ({
-    id: String(member.id), name: member.name, role: member.role, bio: member.bio,
-    avatar: member.avatar || undefined, cvUrl: member.cvUrl || undefined,
-    social: (() => { try { return JSON.parse(member.social || "{}") } catch { return {} } })(),
-  })) : members
+
+  const visibleMembers =
+    membersManaged || dynamicMembers.length
+      ? dynamicMembers.map((member) => ({
+          id: String(member.id),
+          name: member.name,
+          role: member.role,
+          bio: member.bio,
+          avatar: member.avatar || undefined,
+          cvUrl: member.cvUrl || undefined,
+          social: (() => {
+            try {
+              return JSON.parse(member.social || "{}")
+            } catch {
+              return {}
+            }
+          })(),
+        }))
+      : members
+
   return (
     <div className="container py-12">
-      <div className="mb-12 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">Meet the Family</h1>
-        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Những thành viên đang góp phần tạo nên chaos 200% của chúng tôi
-        </p>
-      </div>
+      <PageHeroHeader
+        eyebrow="THE SQUAD"
+        title="Meet the Family"
+        description="Những thành viên đang góp phần tạo nên chaos 200% của chúng tôi."
+        badge={`${visibleMembers.length} active members`}
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {visibleMembers.map((member) => (
-          <MemberCard key={member.id} member={member} />
-        ))}
-      </div>
+      {visibleMembers.length ? (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {visibleMembers.map((member, idx) => (
+            <BentoReveal key={member.id} delay={Math.min(idx * 0.06, 0.3)}>
+              <MemberCard member={member} />
+            </BentoReveal>
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-white/10 bento-surface py-16 text-center">
+          <p className="font-mono text-sm text-muted-foreground">No members to display yet.</p>
+        </div>
+      )}
     </div>
   )
 }
-
