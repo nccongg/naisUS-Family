@@ -5,6 +5,7 @@ import { BlogCard } from "@/components/blog-card"
 import { MemberCarousel } from "@/components/member-carousel"
 import { Music, Users } from "lucide-react"
 import { prisma } from "@/lib/prisma"
+import { getSiteProfile, parseSiteSocial } from "@/lib/site-profile"
 
 export const dynamic = "force-dynamic"
 
@@ -19,10 +20,6 @@ async function getFeaturedPosts() {
   } catch (error) {
     return []
   }
-}
-
-async function getSiteProfile() {
-  try { return await prisma.siteProfile.findUnique({ where: { id: 1 } }) } catch { return null }
 }
 
 const members = [
@@ -65,6 +62,7 @@ export default async function HomePage() {
   const [featuredPosts, siteProfile, dbMembers] = await Promise.all([
     getFeaturedPosts(), getSiteProfile(), prisma.member.findMany({ orderBy: { sortOrder: "asc" } }).catch(() => []),
   ])
+  const siteSocial = parseSiteSocial(siteProfile?.social)
   const homeMembers = (siteProfile?.membersManaged || dbMembers.length) ? dbMembers.map((member) => ({
     id: String(member.id), name: member.name, role: member.role, bio: member.bio,
     avatar: member.avatar || undefined, cvUrl: member.cvUrl || undefined,
@@ -98,12 +96,14 @@ export default async function HomePage() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg" className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">
-              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
-                <Music className="mr-2 h-5 w-5" />
-                Watch us on TikTok
-              </a>
-            </Button>
+            {siteSocial.tiktok && (
+              <Button asChild size="lg" className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">
+                <a href={siteSocial.tiktok} target="_blank" rel="noopener noreferrer">
+                  <Music className="mr-2 h-5 w-5" />
+                  Watch us on TikTok
+                </a>
+              </Button>
+            )}
             <Button asChild size="lg" variant="outline" className="rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all">
               <Link href="/members">
                 <Users className="mr-2 h-5 w-5" />

@@ -12,33 +12,22 @@ import {
   X,
   Music
 } from "lucide-react"
+import { DEFAULT_SITE_SOCIAL, type SiteSocialLinks } from "@/lib/site-profile"
 
-const socialLinks = [
-  {
-    icon: Music,
-    href: "https://tiktok.com",
-    tooltip: "Bí kíp võ công.",
-  },
-  {
-    icon: Facebook,
-    href: "https://www.facebook.com/profile.php?id=61584648595155&notif_id=1764611787317515&notif_t=follower_invite&ref=notif",
-    tooltip: "Bán hàng đa cấp.",
-  },
-  {
-    icon: Instagram,
-    href: "https://instagram.com",
-    tooltip: "Donate đi.",
-  },
-  {
-    icon: Youtube,
-    href: "https://youtube.com",
-    tooltip: "Muốn nghỉ làm",
-  },
-];
+const SOCIAL_NETWORKS = [
+  { key: "tiktok", icon: Music, tooltip: "Bí kíp võ công." },
+  { key: "facebook", icon: Facebook, tooltip: "Bán hàng đa cấp." },
+  { key: "instagram", icon: Instagram, tooltip: "Donate đi." },
+  { key: "youtube", icon: Youtube, tooltip: "Muốn nghỉ làm" },
+] as const
 
-export function Header() {
+export function Header({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLinks }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [hoveredIcon, setHoveredIcon] = useState<string | null>(null)
+  const socialLinks = SOCIAL_NETWORKS.flatMap((network) => {
+    const href = social[network.key]
+    return href ? [{ ...network, href }] : []
+  })
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -96,18 +85,18 @@ export function Header() {
             {socialLinks.map((social) => {
               const Icon = social.icon
               return (
-                <div key={social.href} className="relative">
+                <div key={social.key} className="relative">
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 rounded-full hover:bg-card hover:text-primary transition-all duration-200"
-                    onMouseEnter={() => setHoveredIcon(social.href)}
+                    onMouseEnter={() => setHoveredIcon(social.key)}
                     onMouseLeave={() => setHoveredIcon(null)}
                   >
                     <Icon className="h-5 w-5" />
                   </a>
-                  {hoveredIcon === social.href && (
+                  {hoveredIcon === social.key && (
                     <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-popover border rounded-md text-xs whitespace-nowrap shadow-lg z-50">
                       {social.tooltip}
                       <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-popover border-l border-t rotate-45"></div>
@@ -176,7 +165,7 @@ export function Header() {
                 const Icon = social.icon
                 return (
                   <a
-                    key={social.href}
+                    key={social.key}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"

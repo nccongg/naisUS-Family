@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Inter, Lexend } from "next/font/google"
 import "./globals.css"
 import { SiteShell } from "@/components/site-shell"
+import { getSiteProfile, parseSiteSocial } from "@/lib/site-profile"
 
 const inter = Inter({ 
   subsets: ["latin"],
@@ -22,15 +23,17 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const siteProfile = await getSiteProfile()
+  const socialLinks = parseSiteSocial(siteProfile?.social)
   return (
     <html lang="en" className={`${inter.variable} ${lexend.variable}`}>
       <body className="font-sans antialiased">
-        <SiteShell>{children}</SiteShell>
+        <SiteShell social={socialLinks}>{children}</SiteShell>
       </body>
     </html>
   )

@@ -1,14 +1,19 @@
 import Link from "next/link"
 import { Facebook, Instagram, Youtube, Music, Mail } from "lucide-react"
+import { DEFAULT_SITE_SOCIAL, type SiteSocialLinks } from "@/lib/site-profile"
 
-const socialLinks = [
-  { icon: Music, href: "https://tiktok.com", label: "TikTok" },
-  { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-  { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-  { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
-]
+const SOCIAL_NETWORKS = [
+  { key: "tiktok", icon: Music, label: "TikTok" },
+  { key: "facebook", icon: Facebook, label: "Facebook" },
+  { key: "instagram", icon: Instagram, label: "Instagram" },
+  { key: "youtube", icon: Youtube, label: "YouTube" },
+] as const
 
-export function Footer() {
+export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLinks }) {
+  const socialLinks = SOCIAL_NETWORKS.flatMap((network) => {
+    const href = social[network.key]
+    return href ? [{ ...network, href }] : []
+  })
   return (
     <footer className="border-t border-border bg-card/50">
       <div className="container py-12">
@@ -47,7 +52,7 @@ export function Footer() {
               {socialLinks.map((social) => {
                 const Icon = social.icon
                 return (
-                  <li key={social.href}>
+                  <li key={social.key}>
                     <a
                       href={social.href}
                       target="_blank"

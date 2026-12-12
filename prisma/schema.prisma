@@ -47,12 +47,13 @@ model Member {
 }
 
 model SiteProfile {
-  id          Int      @id @default(1)
-  displayName String   @default("NaisUS Family")
-  bio         String   @default("")
-  avatar      String?
-  membersManaged Boolean @default(false)
-  updatedAt   DateTime @updatedAt
+  id             Int      @id @default(1)
+  displayName    String   @default("NaisUS Family")
+  bio            String   @default("")
+  avatar         String?
+  social         String?
+  membersManaged Boolean  @default(false)
+  updatedAt      DateTime @updatedAt
 }
 
 model Message {

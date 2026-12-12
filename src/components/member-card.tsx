@@ -20,9 +20,11 @@ interface Member {
 
 interface MemberCardProps {
   member: Member
+  footer?: React.ReactNode
+  hoverEffect?: boolean
 }
 
-export function MemberCard({ member }: MemberCardProps) {
+export function MemberCard({ member, footer, hoverEffect = true }: MemberCardProps) {
   // Nếu là ảnh rồng 3 đầu, cần crop theo vị trí
   const isDragonImage = member.avatar?.includes('meme-rong-3-dau')
   
@@ -54,7 +56,11 @@ export function MemberCard({ member }: MemberCardProps) {
   }
   
   return (
-    <Card className="overflow-hidden hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:scale-[1.02] border-border">
+    <Card
+      className={`flex flex-col overflow-hidden border-border transition-all duration-300 ${
+        hoverEffect ? "hover:shadow-lg hover:shadow-primary/10 hover:scale-[1.02]" : ""
+      }`}
+    >
       <div className="relative h-64 w-full bg-card border-b border-border overflow-hidden">
         {member.avatar ? (
           isDragonImage ? (
@@ -87,7 +93,7 @@ export function MemberCard({ member }: MemberCardProps) {
           </div>
         )}
       </div>
-      <CardContent className="p-6">
+      <CardContent className="flex-1 p-6">
         <h3 className="text-xl font-bold mb-1">{member.name}</h3>
         <p className="text-sm text-muted-foreground mb-3 italic">
           {member.role}
@@ -143,6 +149,11 @@ export function MemberCard({ member }: MemberCardProps) {
           </a>
         )}
       </CardContent>
+      {footer && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-background/40 px-6 py-3">
+          {footer}
+        </div>
+      )}
     </Card>
   )
 }
