@@ -1,7 +1,7 @@
 "use client"
 
 import { ReactNode, useRef, useState } from "react"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 type SpotlightCardProps = {
@@ -17,6 +17,7 @@ export function SpotlightCard({
   glowColor = "rgba(14, 226, 124, 0.14)",
   zoom = false,
 }: SpotlightCardProps) {
+  const shouldReduceMotion = useReducedMotion()
   const cardRef = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState({ x: 0, y: 0, opacity: 0 })
 
@@ -35,7 +36,7 @@ export function SpotlightCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setPos((prev) => ({ ...prev, opacity: 0 }))}
-      whileHover={zoom ? { scale: 1.03, y: -4 } : undefined}
+      whileHover={zoom && !shouldReduceMotion ? { scale: 1.03, y: -4 } : undefined}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
       className={cn(
         "bento-surface group relative overflow-hidden rounded-2xl border border-white/10 transition-colors duration-300 hover:border-primary/40 hover:shadow-[0_14px_34px_rgba(14,226,124,0.14)]",
@@ -64,10 +65,11 @@ export function BentoReveal({
   className?: string
   delay?: number
 }) {
+  const shouldReduceMotion = useReducedMotion()
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}

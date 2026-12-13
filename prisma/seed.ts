@@ -12,7 +12,7 @@ async function main() {
       slug: "welcome-to-naisus-family",
       content: `# Welcome to NaisUS Family!
 
-Chào mừng bạn đến với NaisUS Family - nơi mà chúng tôi code với **110% effort** và tạo ra **200% chaos**.
+Chào mừng bạn đến với NaisUS Family - nơi team chia sẻ kiến thức công nghệ và trải nghiệm xây dựng sản phẩm.
 
 ## Chúng tôi là ai?
 
@@ -28,8 +28,8 @@ Chúng tôi là một nhóm developers, designers, và những người yêu cô
 
 ---
 
-*Made with ❤️ & 110% effort*`,
-      excerpt: "Chào mừng bạn đến với NaisUS Family - nơi mà chúng tôi code với 110% effort và tạo ra 200% chaos.",
+*Made with care*`,
+      excerpt: "Chào mừng bạn đến với NaisUS Family - nơi team chia sẻ kiến thức công nghệ và sản phẩm.",
     },
     {
       title: "React Hooks: Tại sao useEffect chạy 2 lần?",

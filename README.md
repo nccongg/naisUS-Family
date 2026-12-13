@@ -2,7 +2,6 @@
 
 A professional website with meme/humor tone built with Next.js 14, TypeScript, and TailwindCSS.
 
-**Effort 110%, Chaos 200%** 🚀
 
 ## Tech Stack
 
@@ -113,5 +112,5 @@ See [ADMIN_SETUP.md](./ADMIN_SETUP.md) for configuring the single-admin login, s
 
 ## License
 
-Made with ❤️ & 110% effort by NaisUS Family
+Made with care by NaisUS Family
 

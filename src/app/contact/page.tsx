@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { Mail, Send, CheckCircle2, Terminal, Sparkles } from "lucide-react"
+import { Mail, Send, CheckCircle2, Terminal } from "lucide-react"
 import { PageHeroHeader, SpotlightCard } from "@/components/cyber-bento"
 
 export default function ContactPage() {
@@ -95,10 +95,10 @@ export default function ContactPage() {
                   </p>
                 </div>
                 <a
-                  href="mailto:contact@naisus.family"
+                  href="mailto:naisUSfamily@gmail.com"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-background/60 px-4 py-2.5 font-mono text-sm text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                 >
-                  contact@naisus.family
+                  naisUSfamily@gmail.com
                 </a>
               </div>
             </SpotlightCard>
@@ -111,17 +111,13 @@ export default function ContactPage() {
                 </div>
                 <div className="space-y-2 rounded-xl border border-white/10 bg-[#111116]/90 p-4 font-mono text-xs">
                   <p className="text-muted-foreground">
-                    <span className="text-primary">$</span> ping contact@naisus.family
+                    <span className="text-primary">$</span> ping naisUSfamily@gmail.com
                   </p>
                   <p className="text-foreground">status: listening for good vibes</p>
                   <p className="text-muted-foreground">
                     &quot;Report bugs — chúng tôi sẽ sửa… sớm thôi.&quot;
                   </p>
                 </div>
-                <p className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-                  <Sparkles className="h-3.5 w-3.5 text-primary" />
-                  110% Effort · 200% Chaos
-                </p>
               </div>
             </SpotlightCard>
           </div>

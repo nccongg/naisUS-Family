@@ -29,9 +29,7 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
               <Terminal className="h-3.5 w-3.5" />
               naisus.family
             </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Effort 110%, Chaos 200%. Một gia đình tech nhưng gà — build đồ vui, viết blog dạo và nhận vibe.
-            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground">Một team công nghệ cùng xây dựng sản phẩm, chia sẻ kiến thức và kể những câu chuyện hậu trường.</p>
             <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground">
               <li>
                 <Link href="/" className="hover:text-primary transition-colors">
@@ -114,9 +112,6 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
                   Community Guidelines
                 </Link>
               </li>
-              <li className="pt-1 font-mono text-xs italic text-primary/80">
-                &quot;110% Effort Compliance&quot; (meme)
-              </li>
             </ul>
           </div>
 
@@ -127,11 +122,11 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
             </h3>
             <div className="space-y-3 rounded-2xl border border-white/10 bg-card/40 p-4">
               <a
-                href="mailto:contact@naisus.family"
+                href="mailto:naisUSfamily@gmail.com"
                 className="flex items-center gap-2 text-sm text-foreground transition-colors hover:text-primary"
               >
                 <Mail className="h-4 w-4 text-primary" />
-                <span>contact@naisus.family</span>
+                <span>naisUSfamily@gmail.com</span>
               </a>
               <Link
                 href="/contact"
@@ -148,7 +143,7 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
 
         {/* Bottom */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} NaisUS Family — Made with ❤️ & 110% effort.</p>
+          <p>© {new Date().getFullYear()} NaisUS Family — Made with care.</p>
           <p className="font-mono text-[11px] text-muted-foreground/80">
             STATUS: <span className="text-primary">ONLINE</span> · VIBE_CHECK: PASSED
           </p>

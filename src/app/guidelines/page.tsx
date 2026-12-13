@@ -65,9 +65,7 @@ export default function GuidelinesPage() {
 
         <section className="bg-card border border-border rounded-lg p-6">
           <h2 className="text-2xl font-semibold mb-4">Remember</h2>
-          <p className="text-lg text-muted-foreground italic">
-            &quot;Effort 110%, Chaos 200%&quot; - nhưng hãy giữ cho nó vui vẻ và tích cực! 🚀
-          </p>
+          <p className="text-lg text-muted-foreground italic">Hãy tôn trọng nhau, chia sẻ kiến thức và giữ cho cộng đồng luôn tích cực.</p>
         </section>
       </div>
 

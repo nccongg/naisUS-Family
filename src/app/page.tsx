@@ -113,16 +113,13 @@ export default async function Home() {
           <BentoReveal className="space-y-6 lg:col-span-7">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 font-mono text-xs text-primary">
               <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-              NAISUS.LAB // EFFORT 110% · CHAOS 200%
+              NAISUS.LAB
             </div>
 
             <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               We Are{" "}
               <span className="bg-gradient-to-r from-primary via-emerald-300 to-teal-300 bg-clip-text text-transparent text-glow">
                 {siteProfile?.displayName || "NaisUS Family"}
-              </span>
-              <span className="mt-2 block text-2xl font-semibold text-foreground/85 sm:text-3xl md:text-4xl">
-                Effort 110%, Chaos 200%.
               </span>
             </h1>
 
@@ -267,17 +264,6 @@ export default async function Home() {
                     Chào mừng đến với NaisUS Family! Chúng tôi là bố của các bạn, các bạn là con của chúng tôi. Trong mindset của chúng tôi, chúng tôi luôn đặt chúng tôi ở trên tất cả mọi người, tức là chúng tôi dell sợ thằng nào hết. Trên thế giới này được mấy thg dev hít đất được 100 cái, nên chúng tôi là số 1.
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-2 font-mono text-xs">
-                  <span className="rounded-md border border-primary/25 bg-primary/10 px-2.5 py-1 text-primary">
-                    effort: &quot;110%&quot;
-                  </span>
-                  <span className="rounded-md border border-white/10 bg-background/60 px-2.5 py-1 text-foreground">
-                    chaos: &quot;200%&quot;
-                  </span>
-                  <span className="rounded-md border border-white/10 bg-background/60 px-2.5 py-1 text-muted-foreground">
-                    fear: null
-                  </span>
-                </div>
               </div>
             </SpotlightCard>
           </BentoReveal>
@@ -303,7 +289,7 @@ export default async function Home() {
                     <span className="text-primary">$</span> check-status --vibe
                   </p>
                   <p className="text-primary">✓ 100 push-ups unlocked</p>
-                  <p className="text-amber-300">! warning: 200% chaos detected</p>
+                  <p className="text-amber-300">! status: ready to build</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
@@ -403,6 +389,35 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Featured project */}
+      <section className="container py-12" aria-labelledby="featured-project-title">
+        <SpotlightCard className="p-7 md:p-10">
+          <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <div className="max-w-2xl space-y-3">
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">
+                {"// FEATURED PROJECT"}
+              </p>
+              <h2 id="featured-project-title" className="font-display text-2xl font-bold md:text-3xl">
+                NaisUS Family Website
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
+                Một không gian chung để giới thiệu team, chia sẻ bài viết, video và kiến thức công nghệ.
+                Website được xây dựng bằng Next.js, TypeScript, Prisma và Tailwind CSS.
+              </p>
+              <ul className="flex flex-wrap gap-2 pt-1" aria-label="Công nghệ sử dụng">
+                {["Next.js", "TypeScript", "Prisma", "Tailwind CSS"].map((technology) => (
+                  <li key={technology} className="rounded-lg border border-white/10 bg-background/60 px-2.5 py-1 font-mono text-xs text-muted-foreground">
+                    {technology}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Button asChild variant="outline" className="w-fit rounded-full">
+              <Link href="/contact">Trao đổi với team <ArrowUpRight className="ml-1.5 h-4 w-4" /></Link>
+            </Button>
+          </div>
+        </SpotlightCard>
+      </section>
       {/* Featured Blog Posts */}
       {featuredPosts.length > 0 && (
         <section className="container py-16">

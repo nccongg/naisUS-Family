@@ -381,6 +381,8 @@ export function Header({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
                 className="rounded-lg border border-white/10 bg-card/60 p-2 text-foreground"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation-menu"
               >
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -492,7 +494,7 @@ export function Header({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
                     }
                   }}
                   placeholder="Jump to page (Home, Members, Blog, Vlogs, Tech, Contact)..."
-                  className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                  className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 />
                 <button
                   type="button"

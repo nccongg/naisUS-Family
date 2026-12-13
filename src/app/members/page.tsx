@@ -42,7 +42,7 @@ const members = [
 
 export const metadata = {
   title: "Members - NaisUS Family",
-  description: "Meet the chaos-makers behind NaisUS Family",
+  description: "Gặp gỡ các thành viên, tìm hiểu vai trò và kết nối với team NaisUS Family.",
 }
 
 export default async function MembersPage() {
@@ -81,7 +81,7 @@ export default async function MembersPage() {
       <PageHeroHeader
         eyebrow="THE SQUAD"
         title="Meet the Family"
-        description="Những thành viên đang góp phần tạo nên chaos 200% của chúng tôi."
+        description="Tìm hiểu các thành viên, vai trò và những điều mỗi người đóng góp cho team."
         badge={`${visibleMembers.length} active members`}
       />
 
