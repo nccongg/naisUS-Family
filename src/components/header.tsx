@@ -35,6 +35,7 @@ import { DEFAULT_SITE_SOCIAL, type SiteSocialLinks } from "@/lib/site-profile"
 
 const NAV_ITEMS = [
   { href: "/", label: "Home", icon: Home, hint: "Main lab & overview" },
+  { href: "/about", label: "About", icon: Users, hint: "Who we are" },
   { href: "/members", label: "Members", icon: Users, hint: "Meet the squad" },
   { href: "/blog", label: "Blog", icon: BookOpen, hint: "Tech & chaos notes" },
   { href: "/vlogs", label: "Vlogs", icon: Video, hint: "Video logs" },

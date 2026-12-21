@@ -9,8 +9,10 @@ interface Post {
   slug: string
   excerpt?: string | null
   createdAt: Date
-  thumbnail?: string
+  thumbnail?: string | null
   tag?: string
+  author?: string
+  category?: string | null
 }
 
 interface BlogCardProps {
@@ -45,9 +47,9 @@ export function BlogCard({ post }: BlogCardProps) {
                 <Calendar className="h-3.5 w-3.5 text-primary/80" />
                 {formattedDate}
               </span>
-              {post.tag ? (
+              {post.category || post.tag ? (
                 <span className="rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-primary">
-                  {post.tag}
+                  {post.category || post.tag}
                 </span>
               ) : (
                 <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
@@ -59,6 +61,8 @@ export function BlogCard({ post }: BlogCardProps) {
             <h3 className="font-display text-lg font-bold leading-snug tracking-tight transition-colors group-hover:text-primary line-clamp-2">
               {post.title}
             </h3>
+
+            <p className="mt-2 text-xs text-muted-foreground">By {post.author || "NaisUS Family"}</p>
 
             {post.excerpt && (
               <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-3">

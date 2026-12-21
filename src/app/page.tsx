@@ -15,13 +15,14 @@ import {
   Users,
 } from "lucide-react"
 import { prisma } from "@/lib/prisma"
+import { unstable_cache } from "next/cache"
 import { getSiteProfile, parseSiteSocial } from "@/lib/site-profile"
 
 export const dynamic = "force-dynamic"
 
-async function getHomeData() {
+const getHomeData = unstable_cache(async () => {
   try {
-    const [posts, vlogs, siteProfile, dbMembers] = await Promise.all([
+    const [posts, vlogs, siteProfile, dbMembers, postCount, vlogCount] = await Promise.all([
       prisma.post.findMany({
         where: { status: "published" },
         take: 6,
@@ -34,8 +35,6 @@ async function getHomeData() {
       }),
       getSiteProfile(),
       prisma.member.findMany({ orderBy: { sortOrder: "asc" } }),
-    ])
-    const [postCount, vlogCount] = await Promise.all([
       prisma.post.count({ where: { status: "published" } }),
       prisma.vlog.count({ where: { status: "published" } }),
     ])
@@ -43,7 +42,7 @@ async function getHomeData() {
   } catch {
     return { posts: [], latestVlog: null, siteProfile: null, dbMembers: [], postCount: 0, vlogCount: 0 }
   }
-}
+}, ["home-data"], { revalidate: 300, tags: ["home-data", "blog-posts", "vlogs", "members", "site-profile"] })
 
 const fallbackMembers = [
   {
@@ -237,7 +236,7 @@ export default async function Home() {
       <section className="container py-8">
         <div className="grid gap-4 md:grid-cols-12">
           {/* Manifesto Card */}
-          <BentoReveal className="md:col-span-7">
+          {/* <BentoReveal className="md:col-span-7">
             <SpotlightCard className="h-full p-7 md:p-8">
               <div className="flex h-full flex-col justify-between gap-6">
                 <div className="space-y-4">
@@ -266,10 +265,10 @@ export default async function Home() {
                 </div>
               </div>
             </SpotlightCard>
-          </BentoReveal>
+          </BentoReveal> */}
 
           {/* Terminal Telemetry Card */}
-          <BentoReveal delay={0.05} className="md:col-span-5">
+          {/* <BentoReveal delay={0.05} className="md:col-span-5">
             <SpotlightCard className="h-full p-7 md:p-8">
               <div className="flex h-full flex-col justify-between gap-5">
                 <div className="flex items-center justify-between">
@@ -304,7 +303,7 @@ export default async function Home() {
                 </div>
               </div>
             </SpotlightCard>
-          </BentoReveal>
+          </BentoReveal> */}
 
           {/* Shortcut 1: Latest Vlog */}
           <BentoReveal delay={0.08} className="md:col-span-4">

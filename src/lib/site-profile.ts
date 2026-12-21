@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache"
 import { prisma } from "@/lib/prisma"
 
 export type SiteSocialLinks = {
@@ -33,9 +34,21 @@ export function parseSiteSocial(raw?: string | null): SiteSocialLinks {
   }
 }
 
+const getCachedSiteProfile = unstable_cache(
+  async () => {
+    try {
+      return await prisma.siteProfile.findUnique({ where: { id: 1 } })
+    } catch {
+      return null
+    }
+  },
+  ["site-profile"],
+  { revalidate: 300, tags: ["site-profile"] }
+)
+
 export async function getSiteProfile() {
   try {
-    return await prisma.siteProfile.findUnique({ where: { id: 1 } })
+    return await getCachedSiteProfile()
   } catch {
     return null
   }

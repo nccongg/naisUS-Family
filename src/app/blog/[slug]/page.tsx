@@ -5,17 +5,16 @@ import ReactMarkdown from "react-markdown"
 import { ArrowLeft, ArrowUpRight, Calendar, Clock } from "lucide-react"
 import { ShareButtons } from "@/components/share-buttons"
 import { SpotlightCard } from "@/components/cyber-bento"
+import { unstable_cache } from "next/cache"
 
 export const dynamic = "force-dynamic"
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   try {
     const { slug } = await params
-    const post = await prisma.post.findUnique({
-      where: { slug },
-    })
+    const post = await getPost(slug)
 
-    if (!post || post.status !== "published") {
+    if (!post) {
       return {
         title: "Post Not Found",
       }
@@ -32,15 +31,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-async function getPost(slug: string) {
+const getPost = unstable_cache(async (slug: string) => {
   try {
     return await prisma.post.findFirst({ where: { slug, status: "published" } })
   } catch {
     return null
   }
-}
+}, ["published-blog-post"], { revalidate: 300, tags: ["blog-posts"] })
 
-async function getRelatedPosts(currentSlug: string) {
+const getRelatedPosts = unstable_cache(async (currentSlug: string) => {
   try {
     return await prisma.post.findMany({
       where: {
@@ -53,7 +52,7 @@ async function getRelatedPosts(currentSlug: string) {
   } catch {
     return []
   }
-}
+}, ["related-blog-posts"], { revalidate: 300, tags: ["blog-posts"] })
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -63,7 +62,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound()
   }
 
-  const formattedDate = new Date(post.createdAt).toLocaleDateString("en-US", {
+  const publishedDate = new Date(post.createdAt)
+  const formattedDate = publishedDate.toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -86,13 +86,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-primary">
               <Calendar className="h-3.5 w-3.5" />
-              <time dateTime={post.createdAt.toISOString()}>{formattedDate}</time>
+              <time dateTime={publishedDate.toISOString()}>{formattedDate}</time>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-background/50 px-3 py-1">
               <Clock className="h-3.5 w-3.5" />
               {readingMinutes} min read
             </span>
-            <span>By NaisUS Family</span>
+          {post.category && <span className="rounded-full border border-white/10 bg-background/50 px-3 py-1">{post.category}</span>}
+          <span>By {post.author || "NaisUS Family"}</span>
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
             {post.title}
@@ -103,6 +104,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </p>
           )}
         </header>
+
+        {post.thumbnail && <div className="relative aspect-video overflow-hidden rounded-3xl border border-white/10"><img src={post.thumbnail} alt={post.title} className="h-full w-full object-cover" /></div>}
 
         <div className="rounded-3xl border border-white/10 bento-surface p-7 md:p-10">
           <div className="prose prose-lg max-w-none">

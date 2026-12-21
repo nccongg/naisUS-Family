@@ -14,6 +14,9 @@ export async function GET() {
         title: true,
         slug: true,
         excerpt: true,
+        author: true,
+        thumbnail: true,
+        category: true,
         createdAt: true,
       },
     })

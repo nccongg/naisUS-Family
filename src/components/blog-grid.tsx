@@ -12,6 +12,9 @@ type BlogItem = {
   slug: string
   excerpt: string | null
   createdAt: Date | string
+  author?: string
+  thumbnail?: string | null
+  category?: string | null
 }
 
 export function BlogGrid({ posts }: { posts: BlogItem[] }) {

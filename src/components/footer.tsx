@@ -37,6 +37,11 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
                 </Link>
               </li>
               <li>
+                <Link href="/about" className="hover:text-primary transition-colors">
+                  /about
+                </Link>
+              </li>
+              <li>
                 <Link href="/members" className="hover:text-primary transition-colors">
                   /members
                 </Link>

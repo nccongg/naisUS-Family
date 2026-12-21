@@ -13,10 +13,10 @@ import { MemberCard } from "@/components/member-card"
 
 export const metadata = { title: "Admin - NaisUS Family" }
 
-export default async function AdminPage({ searchParams }: { searchParams?: { saved?: string } }) {
+export default async function AdminPage({ searchParams }: { searchParams?: { saved?: string; q?: string; status?: string } }) {
   await requireAdmin()
   const [posts, vlogs, members, profile] = await Promise.all([
-    prisma.post.findMany({ orderBy: { updatedAt: "desc" } }),
+    prisma.post.findMany({ where: { ...(searchParams?.status === "draft" || searchParams?.status === "published" ? { status: searchParams.status } : {}), ...(searchParams?.q?.trim() ? { OR: [{ title: { contains: searchParams.q.trim(), mode: "insensitive" } }, { slug: { contains: searchParams.q.trim(), mode: "insensitive" } }, { category: { contains: searchParams.q.trim(), mode: "insensitive" } }] } : {}) }, orderBy: { updatedAt: "desc" } }),
     prisma.vlog.findMany({ orderBy: { updatedAt: "desc" } }),
     prisma.member.findMany({ orderBy: { sortOrder: "asc" } }),
     prisma.siteProfile.findUnique({ where: { id: 1 } }),
@@ -44,6 +44,7 @@ export default async function AdminPage({ searchParams }: { searchParams?: { sav
 
       <section className="space-y-4">
         <div className="flex items-center justify-between"><h2 className="text-2xl font-bold">Blog posts</h2><Button asChild><Link href="/admin/posts/new">Write a post</Link></Button></div>
+        <form className="flex flex-wrap gap-2" action="/admin" method="get"><input name="q" defaultValue={searchParams?.q || ""} placeholder="Search title, slug, category" className="h-10 min-w-56 flex-1 rounded-md border border-input bg-background px-3 text-sm" /><select name="status" defaultValue={searchParams?.status || "all"} className="h-10 rounded-md border border-input bg-background px-3 text-sm"><option value="all">All statuses</option><option value="draft">Draft</option><option value="published">Published</option></select><Button type="submit" variant="outline">Search</Button></form>
         <div className="grid gap-3">
           {posts.map(post => (
             <AdminItemRow

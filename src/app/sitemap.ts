@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     '',
     '/members',
+    '/about',
     '/blog',
     '/tech',
     '/contact',

@@ -1,6 +1,6 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
+import { revalidatePath, revalidateTag } from "next/cache"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/admin-auth"
 import { SITE_SOCIAL_NETWORKS } from "@/lib/site-profile"
@@ -45,7 +45,7 @@ export async function savePost(form: FormData): Promise<ActionResult> {
   if (!title || !content || !slug) {
     return { ok: false, message: "Title, slug, and content are required." }
   }
-  const data = { title, slug, content, excerpt: text(form, "excerpt") || null, status }
+  const data = { title, slug, content, excerpt: text(form, "excerpt") || null, author: text(form, "author") || "NaisUS Family", thumbnail: safeImage(text(form, "thumbnail")), category: text(form, "category") || null, status }
   try {
     if (id) await prisma.post.update({ where: { id }, data })
     else await prisma.post.create({ data })
@@ -53,6 +53,8 @@ export async function savePost(form: FormData): Promise<ActionResult> {
     revalidatePath("/blog")
     revalidatePath("/")
     revalidatePath(`/blog/${slug}`)
+    revalidateTag("blog-posts")
+    revalidateTag("home-data")
     return { ok: true, message: "Blog post saved successfully." }
   } catch {
     return { ok: false, message: "Could not save blog post. Check that the slug is unique." }
@@ -66,6 +68,8 @@ export async function deletePost(form: FormData) {
   revalidatePath("/admin")
   revalidatePath("/blog")
   revalidatePath("/")
+  revalidateTag("blog-posts")
+  revalidateTag("home-data")
 }
 
 export async function saveVlog(form: FormData): Promise<ActionResult> {
@@ -85,6 +89,7 @@ export async function saveVlog(form: FormData): Promise<ActionResult> {
     revalidatePath("/admin")
     revalidatePath("/vlogs")
     revalidatePath(`/vlogs/${slug}`)
+    revalidateTag("home-data")
     return { ok: true, message: "Vlog saved successfully." }
   } catch {
     return { ok: false, message: "Could not save vlog. Check that the slug is unique." }
@@ -97,6 +102,7 @@ export async function deleteVlog(form: FormData) {
   if (id) await prisma.vlog.delete({ where: { id } })
   revalidatePath("/admin")
   revalidatePath("/vlogs")
+  revalidateTag("home-data")
 }
 
 export async function saveMember(form: FormData): Promise<ActionResult> {
@@ -115,12 +121,18 @@ export async function saveMember(form: FormData): Promise<ActionResult> {
   }
   const data = { name, role, bio, avatar: safeImage(text(form, "avatar")), cvUrl: safeImage(text(form, "cvUrl")), social: JSON.stringify(social), sortOrder: Number(form.get("sortOrder") || 0) }
   try {
-    if (id) await prisma.member.update({ where: { id }, data })
-    else await prisma.member.create({ data })
-    await prisma.siteProfile.upsert({ where: { id: 1 }, update: { membersManaged: true }, create: { id: 1, membersManaged: true } })
+    const memberWrite = id
+      ? prisma.member.update({ where: { id }, data })
+      : prisma.member.create({ data })
+    await prisma.$transaction([
+      memberWrite,
+      prisma.siteProfile.upsert({ where: { id: 1 }, update: { membersManaged: true }, create: { id: 1, membersManaged: true } }),
+    ])
     revalidatePath("/admin")
     revalidatePath("/members")
     revalidatePath("/")
+    revalidateTag("members")
+    revalidateTag("home-data")
     return { ok: true, message: "Member saved successfully." }
   } catch {
     return { ok: false, message: "Could not save member. Please try again." }
@@ -135,6 +147,8 @@ export async function deleteMember(form: FormData) {
   revalidatePath("/admin")
   revalidatePath("/members")
   revalidatePath("/")
+  revalidateTag("members")
+  revalidateTag("home-data")
 }
 
 export async function saveProfile(form: FormData): Promise<ActionResult> {
@@ -169,6 +183,8 @@ export async function saveProfile(form: FormData): Promise<ActionResult> {
     revalidatePath("/admin")
     revalidatePath("/")
     revalidatePath("/members")
+    revalidateTag("site-profile")
+    revalidateTag("home-data")
     return { ok: true, message: "Site profile saved successfully." }
   } catch (error) {
     console.error("saveProfile failed:", error)

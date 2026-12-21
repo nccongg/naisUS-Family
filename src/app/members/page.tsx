@@ -1,6 +1,7 @@
 import { MemberCard } from "@/components/member-card"
 import { BentoReveal, PageHeroHeader } from "@/components/cyber-bento"
 import { prisma } from "@/lib/prisma"
+import { unstable_cache } from "next/cache"
 
 export const dynamic = "force-dynamic"
 
@@ -40,6 +41,14 @@ const members = [
   },
 ]
 
+const getMemberPageData = unstable_cache(async () => {
+  const [records, profile] = await Promise.all([
+    prisma.member.findMany({ orderBy: { sortOrder: "asc" } }),
+    prisma.siteProfile.findUnique({ where: { id: 1 } }),
+  ])
+  return { records, membersManaged: profile?.membersManaged || false }
+}, ["member-page-data"], { revalidate: 300, tags: ["members", "site-profile"] })
+
 export const metadata = {
   title: "Members - NaisUS Family",
   description: "Gặp gỡ các thành viên, tìm hiểu vai trò và kết nối với team NaisUS Family.",
@@ -49,12 +58,9 @@ export default async function MembersPage() {
   let dynamicMembers: Awaited<ReturnType<typeof prisma.member.findMany>> = []
   let membersManaged = false
   try {
-    const [records, profile] = await Promise.all([
-      prisma.member.findMany({ orderBy: { sortOrder: "asc" } }),
-      prisma.siteProfile.findUnique({ where: { id: 1 } }),
-    ])
-    dynamicMembers = records
-    membersManaged = profile?.membersManaged || false
+    const data = await getMemberPageData()
+    dynamicMembers = data.records
+    membersManaged = data.membersManaged
   } catch {}
 
   const visibleMembers =
