@@ -206,6 +206,7 @@ export async function saveTheme(form: FormData): Promise<ActionResult> {
     })
     revalidatePath("/", "layout")
     revalidateTag("site-profile")
+    revalidateTag("site-theme")
     return { ok: true, message: `Website theme set to ${theme}.` }
   } catch {
     return { ok: false, message: "Could not save the website theme." }

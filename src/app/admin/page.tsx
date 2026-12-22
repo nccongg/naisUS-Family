@@ -8,7 +8,7 @@ import { LogoutButton } from "./logout-button"
 import { ConfirmDelete } from "./confirm-delete"
 import { ProfileForm } from "./profile-form"
 import { SavedNotice } from "./admin-toast"
-import { parseSiteSocial } from "@/lib/site-profile"
+import { getSiteTheme, parseSiteSocial } from "@/lib/site-profile"
 import { MemberCard } from "@/components/member-card"
 import { ThemeForm } from "./theme-form"
 
@@ -16,11 +16,12 @@ export const metadata = { title: "Admin - NaisUS Family" }
 
 export default async function AdminPage({ searchParams }: { searchParams?: { saved?: string; q?: string; status?: string } }) {
   await requireAdmin()
-  const [posts, vlogs, members, profile] = await Promise.all([
+  const [posts, vlogs, members, profile, theme] = await Promise.all([
     prisma.post.findMany({ where: { ...(searchParams?.status === "draft" || searchParams?.status === "published" ? { status: searchParams.status } : {}), ...(searchParams?.q?.trim() ? { OR: [{ title: { contains: searchParams.q.trim(), mode: "insensitive" } }, { slug: { contains: searchParams.q.trim(), mode: "insensitive" } }, { category: { contains: searchParams.q.trim(), mode: "insensitive" } }] } : {}) }, orderBy: { updatedAt: "desc" } }),
     prisma.vlog.findMany({ orderBy: { updatedAt: "desc" } }),
     prisma.member.findMany({ orderBy: { sortOrder: "asc" } }),
-    prisma.siteProfile.findUnique({ where: { id: 1 } }),
+    prisma.siteProfile.findUnique({ where: { id: 1 }, select: { displayName: true, bio: true, avatar: true, social: true } }),
+    getSiteTheme(),
   ])
 
   return (
@@ -33,7 +34,7 @@ export default async function AdminPage({ searchParams }: { searchParams?: { sav
       <Card>
         <CardHeader><CardTitle>Website appearance</CardTitle></CardHeader>
         <CardContent>
-          <ThemeForm action={saveTheme} theme={profile?.theme || "light"} />
+          <ThemeForm action={saveTheme} theme={theme} />
         </CardContent>
       </Card>
 

@@ -37,7 +37,12 @@ export function parseSiteSocial(raw?: string | null): SiteSocialLinks {
 const getCachedSiteProfile = unstable_cache(
   async () => {
     try {
-      return await prisma.siteProfile.findUnique({ where: { id: 1 } })
+      // Keep this query limited to the original profile columns. The optional
+      // theme column may not exist yet in databases that have not been pushed.
+      return await prisma.siteProfile.findUnique({
+        where: { id: 1 },
+        select: { id: true, displayName: true, bio: true, avatar: true, social: true, membersManaged: true, updatedAt: true },
+      })
     } catch {
       return null
     }
@@ -51,5 +56,27 @@ export async function getSiteProfile() {
     return await getCachedSiteProfile()
   } catch {
     return null
+  }
+}
+
+const getCachedSiteTheme = unstable_cache(
+  async () => {
+    try {
+      const profile = await prisma.siteProfile.findUnique({ where: { id: 1 }, select: { theme: true } })
+      return profile?.theme === "dark" ? "dark" : "light"
+    } catch {
+      // A missing theme column should leave the site on its light default.
+      return "light"
+    }
+  },
+  ["site-theme"],
+  { revalidate: 300, tags: ["site-theme"] }
+)
+
+export async function getSiteTheme() {
+  try {
+    return await getCachedSiteTheme()
+  } catch {
+    return "light"
   }
 }

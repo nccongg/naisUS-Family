@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Inter, JetBrains_Mono, Lexend } from "next/font/google"
 import "./globals.css"
 import { SiteShell } from "@/components/site-shell"
-import { getSiteProfile, parseSiteSocial } from "@/lib/site-profile"
+import { getSiteProfile, getSiteTheme, parseSiteSocial } from "@/lib/site-profile"
 
 const inter = Inter({ 
   subsets: ["latin", "latin-ext"],
@@ -49,10 +49,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const siteProfile = await getSiteProfile()
+  const [siteProfile, theme] = await Promise.all([getSiteProfile(), getSiteTheme()])
   const socialLinks = parseSiteSocial(siteProfile?.social)
   return (
-    <html lang="vi" className={`${inter.variable} ${lexend.variable} ${mono.variable} ${siteProfile?.theme === "dark" ? "dark" : "light"}`}>
+    <html lang="vi" className={`${inter.variable} ${lexend.variable} ${mono.variable} ${theme}`}>
       <body className="font-sans antialiased">
         <SiteShell social={socialLinks}>{children}</SiteShell>
       </body>
