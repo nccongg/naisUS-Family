@@ -3,13 +3,14 @@ import { requireAdmin } from "@/lib/admin-auth"
 import { prisma } from "@/lib/prisma"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { deleteMember, deletePost, deleteVlog, saveProfile } from "./actions"
+import { deleteMember, deletePost, deleteVlog, saveProfile, saveTheme } from "./actions"
 import { LogoutButton } from "./logout-button"
 import { ConfirmDelete } from "./confirm-delete"
 import { ProfileForm } from "./profile-form"
 import { SavedNotice } from "./admin-toast"
 import { parseSiteSocial } from "@/lib/site-profile"
 import { MemberCard } from "@/components/member-card"
+import { ThemeForm } from "./theme-form"
 
 export const metadata = { title: "Admin - NaisUS Family" }
 
@@ -28,6 +29,13 @@ export default async function AdminPage({ searchParams }: { searchParams?: { sav
         <div><p className="text-sm text-primary">NAISUS FAMILY</p><h1 className="text-3xl font-bold">Content dashboard</h1><p className="text-muted-foreground">Manage published content and your public profile.</p></div>
         <div className="flex gap-2"><Button asChild variant="outline"><Link href="/">View website</Link></Button><LogoutButton /></div>
       </header>
+
+      <Card>
+        <CardHeader><CardTitle>Website appearance</CardTitle></CardHeader>
+        <CardContent>
+          <ThemeForm action={saveTheme} theme={profile?.theme || "light"} />
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader><CardTitle>Site profile</CardTitle></CardHeader>

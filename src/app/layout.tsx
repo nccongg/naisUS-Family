@@ -52,7 +52,7 @@ export default async function RootLayout({
   const siteProfile = await getSiteProfile()
   const socialLinks = parseSiteSocial(siteProfile?.social)
   return (
-    <html lang="vi" className={`${inter.variable} ${lexend.variable} ${mono.variable}`}>
+    <html lang="vi" className={`${inter.variable} ${lexend.variable} ${mono.variable} ${siteProfile?.theme === "dark" ? "dark" : "light"}`}>
       <body className="font-sans antialiased">
         <SiteShell social={socialLinks}>{children}</SiteShell>
       </body>

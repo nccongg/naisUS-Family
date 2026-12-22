@@ -191,3 +191,23 @@ export async function saveProfile(form: FormData): Promise<ActionResult> {
     return { ok: false, message: "Could not save site profile. Please try again." }
   }
 }
+
+export async function saveTheme(form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const theme = text(form, "theme")
+  if (theme !== "light" && theme !== "dark") {
+    return { ok: false, message: "Choose a valid theme." }
+  }
+  try {
+    await prisma.siteProfile.upsert({
+      where: { id: 1 },
+      update: { theme },
+      create: { id: 1, theme },
+    })
+    revalidatePath("/", "layout")
+    revalidateTag("site-profile")
+    return { ok: true, message: `Website theme set to ${theme}.` }
+  } catch {
+    return { ok: false, message: "Could not save the website theme." }
+  }
+}
