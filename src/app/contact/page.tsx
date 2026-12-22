@@ -53,26 +53,26 @@ export default function ContactPage() {
       <PageHeroHeader
         eyebrow="CONTACT // VIBE CHECK"
         title="Contact Us"
-        description="Có điều gì muốn nói? Hãy gửi tin nhắn cho chúng tôi — không nhận đơn, chỉ nhận vibe."
-        badge="response_time: sớm thôi"
+        description="Contact us for collabs, donations, or bug reports. We will respond as soon as possible."
+        badge="response_time: maybe"
       />
 
       {isSubmitted ? (
         <SpotlightCard className="mx-auto max-w-2xl p-10 text-center">
           <div className="space-y-4">
             <CheckCircle2 className="mx-auto h-16 w-16 text-primary" />
-            <h2 className="font-display text-2xl font-bold">Cảm ơn bạn đã liên hệ!</h2>
+            <h2 className="font-display text-2xl font-bold">Thank you for contacting us!</h2>
             <p className="text-muted-foreground">
-              Chúng tôi đã nhận được tin nhắn của bạn và sẽ phản hồi sớm nhất có thể.
+              We have received your message and will respond as soon as possible.
               <br />
-              (Hoặc ít nhất là cố gắng)
+              (Or at least try to, we are a small team with limited time.)
             </p>
             <Button
               onClick={() => setIsSubmitted(false)}
               variant="outline"
               className="rounded-full border-white/15"
             >
-              Gửi tin nhắn khác
+              Send Another Message
             </Button>
           </div>
         </SpotlightCard>
@@ -91,7 +91,7 @@ export default function ContactPage() {
                   </p>
                   <h2 className="mt-1 font-display text-xl font-bold">Email the Lab</h2>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Gửi mail trực tiếp nếu bạn muốn collab, donate hoặc báo bug.
+                    Send an email directly if you want to collaborate, donate, or report a bug.
                   </p>
                 </div>
                 <a

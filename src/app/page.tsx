@@ -123,7 +123,7 @@ export default async function Home() {
             </h1>
 
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {siteProfile?.bio || "Một gia đình tech nhưng gà :))))"}
+              {siteProfile?.bio || "If you give us your money, we will give it back to you, but less."}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -158,7 +158,7 @@ export default async function Home() {
               </Button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2 font-mono text-xs text-muted-foreground">
+            {/* <div className="flex flex-wrap items-center gap-2 pt-2 font-mono text-xs text-muted-foreground">
               <span className="rounded-lg border border-white/10 bg-card/50 px-2.5 py-1">
                 stack: Next.js + Prisma
               </span>
@@ -168,7 +168,7 @@ export default async function Home() {
               <span className="rounded-lg border border-white/10 bg-card/50 px-2.5 py-1">
                 mode: only_vibes
               </span>
-            </div>
+            </div> */}
           </BentoReveal>
 
           {/* Right Column - Cyber Terminal Window Banner */}
@@ -400,16 +400,15 @@ export default async function Home() {
                 NaisUS Family Website
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
-                Một không gian chung để giới thiệu team, chia sẻ bài viết, video và kiến thức công nghệ.
-                Website được xây dựng bằng Next.js, TypeScript, Prisma và Tailwind CSS.
+                This is the official website of NaisUS Family, we built it to showcase our team, blog posts, and projects. If you are interested in our work, feel free to explore and reach out to us.
               </p>
-              <ul className="flex flex-wrap gap-2 pt-1" aria-label="Công nghệ sử dụng">
+              {/* <ul className="flex flex-wrap gap-2 pt-1" aria-label="Công nghệ sử dụng">
                 {["Next.js", "TypeScript", "Prisma", "Tailwind CSS"].map((technology) => (
                   <li key={technology} className="rounded-lg border border-white/10 bg-background/60 px-2.5 py-1 font-mono text-xs text-muted-foreground">
                     {technology}
                   </li>
                 ))}
-              </ul>
+              </ul> */}
             </div>
             <Button asChild variant="outline" className="w-fit rounded-full">
               <Link href="/contact">Trao đổi với team <ArrowUpRight className="ml-1.5 h-4 w-4" /></Link>
