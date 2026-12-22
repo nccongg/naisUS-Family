@@ -21,13 +21,13 @@ async function main() {
     {
       title: "Next.js 14: What Is the App Router?",
       slug: "nextjs-14-app-router",
-      content: `# Next.js 14: What Is the App Router?\n\nThe App Router is Next.js's file-based routing system built around React Server Components. It supports layouts, nested routes, streaming, and loading states.\n\n## App Router and Pages Router\n\nThe Pages Router uses files in the `pages/` directory and remains a supported way to build Next.js apps. The App Router uses the `app/` directory and adds nested layouts and server components.\n\n## Should you migrate?\n\nYou do not need to rush. Both routers work; choose based on your project needs and migrate when the App Router features are useful to you.`,
+      content: `# Next.js 14: What Is the App Router?\n\nThe App Router is Next.js's file-based routing system built around React Server Components. It supports layouts, nested routes, streaming, and loading states.\n\n## App Router and Pages Router\n\nThe Pages Router uses files in the \`pages/\` directory and remains a supported way to build Next.js apps. The App Router uses the \`app/\` directory and adds nested layouts and server components.\n\n## Should you migrate?\n\nYou do not need to rush. Both routers work; choose based on your project needs and migrate when the App Router features are useful to you.`,
       excerpt: "A practical introduction to the Next.js App Router, its features, and when to use it.",
     },
     {
       title: "TypeScript: When Should You Use 'any'?",
       slug: "typescript-when-to-use-any",
-      content: `# TypeScript: When Should You Use 'any'?\n\nThe short answer is: rarely. The `any` type disables checking for a value, which also removes useful editor hints and compile-time feedback.\n\n## Try these options first\n\n- Use `unknown` when the type is not known yet, then narrow it before use.\n- Use a type assertion only when you have evidence the value has that type.\n- Use generics when a function should preserve the type it receives.\n\n```typescript\nfunction identity<T>(value: T): T {\n  return value\n}\n```\n\nPrefer the narrowest type that accurately describes your data.`,
+      content: `# TypeScript: When Should You Use 'any'?\n\nThe short answer is: rarely. The \`any\` type disables checking for a value, which also removes useful editor hints and compile-time feedback.\n\n## Try these options first\n\n- Use \`unknown\` when the type is not known yet, then narrow it before use.\n- Use a type assertion only when you have evidence the value has that type.\n- Use generics when a function should preserve the type it receives.\n\n\`\`\`typescript\nfunction identity<T>(value: T): T {\n  return value\n}\n\`\`\`\n\nPrefer the narrowest type that accurately describes your data.`,
       excerpt: "Why 'any' weakens TypeScript and what to use when a value's type is not yet known.",
     },
     {
