@@ -19,20 +19,20 @@ export default function CookiesPage() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">What Are Cookies?</h2>
           <p className="text-muted-foreground">
-            Cookies là các file nhỏ được lưu trên thiết bị của bạn khi bạn truy cập website. 
-            Chúng giúp website hoạt động tốt hơn và cung cấp thông tin về cách bạn sử dụng website.
+            Cookies are small files stored on your device when you visit a website.
+            They help the site work properly and provide information about how it is used.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">How We Use Cookies</h2>
           <p className="text-muted-foreground">
-            Chúng tôi sử dụng cookies để:
+            We use cookies to:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-            <li>Ghi nhớ các tùy chọn của bạn (ví dụ: theme dark/light)</li>
-            <li>Phân tích cách bạn sử dụng website để cải thiện trải nghiệm</li>
-            <li>Đảm bảo website hoạt động đúng cách</li>
+            <li>Remember your preferences, such as the light or dark theme</li>
+            <li>Understand how the site is used so we can improve it</li>
+            <li>Keep the website working correctly</li>
           </ul>
         </section>
 
@@ -42,13 +42,13 @@ export default function CookiesPage() {
             <div>
               <h3 className="text-xl font-semibold mb-2">Essential Cookies</h3>
               <p className="text-muted-foreground">
-                Các cookies cần thiết để website hoạt động. Không thể tắt các cookies này.
+                These cookies are required for the website to work and cannot be disabled here.
               </p>
             </div>
             <div>
               <h3 className="text-xl font-semibold mb-2">Analytics Cookies</h3>
               <p className="text-muted-foreground">
-                Giúp chúng tôi hiểu cách bạn sử dụng website để cải thiện nội dung và trải nghiệm.
+                These help us understand how the site is used so we can improve its content and experience.
               </p>
             </div>
           </div>
@@ -57,8 +57,8 @@ export default function CookiesPage() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">Managing Cookies</h2>
           <p className="text-muted-foreground">
-            Bạn có thể quản lý cookies thông qua cài đặt trình duyệt của mình. 
-            Tuy nhiên, việc tắt cookies có thể ảnh hưởng đến chức năng của website.
+            You can manage cookies through your browser settings. Disabling them may affect
+            how the website functions.
           </p>
         </section>
       </div>

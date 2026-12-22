@@ -35,7 +35,7 @@ export function BlogGrid({ posts }: { posts: BlogItem[] }) {
     return (
       <div className="rounded-2xl border border-white/10 bento-surface py-16 text-center">
         <p className="font-mono text-sm text-muted-foreground">
-          Chưa có bài viết nào. Đang viết... sớm thôi!
+          No posts have been published yet.
         </p>
       </div>
     )

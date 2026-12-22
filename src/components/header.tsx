@@ -37,17 +37,17 @@ const NAV_ITEMS = [
   { href: "/", label: "Home", icon: Home, hint: "Main lab & overview" },
   { href: "/about", label: "About", icon: Users, hint: "Who we are" },
   { href: "/members", label: "Members", icon: Users, hint: "Meet the squad" },
-  { href: "/blog", label: "Blog", icon: BookOpen, hint: "Tech & chaos notes" },
+  { href: "/blog", label: "Blog", icon: BookOpen, hint: "Articles and updates" },
   { href: "/vlogs", label: "Vlogs", icon: Video, hint: "Video logs" },
   { href: "/tech", label: "Tech", icon: Cpu, hint: "Domains & tips" },
-  { href: "/contact", label: "Contact", icon: Mail, hint: "Send a vibe check" },
+  { href: "/contact", label: "Contact", icon: Mail, hint: "Get in touch" },
 ] as const
 
 const SOCIAL_NETWORKS = [
-  { key: "tiktok", icon: Music, label: "TikTok", tooltip: "Bí kíp võ công." },
-  { key: "facebook", icon: Facebook, label: "Facebook", tooltip: "Bán hàng đa cấp." },
-  { key: "instagram", icon: Instagram, label: "Instagram", tooltip: "Donate đi." },
-  { key: "youtube", icon: Youtube, label: "YouTube", tooltip: "Muốn nghỉ làm" },
+  { key: "tiktok", icon: Music, label: "TikTok", tooltip: "Follow us on TikTok." },
+  { key: "facebook", icon: Facebook, label: "Facebook", tooltip: "Follow us on Facebook." },
+  { key: "instagram", icon: Instagram, label: "Instagram", tooltip: "Follow us on Instagram." },
+  { key: "youtube", icon: Youtube, label: "YouTube", tooltip: "Watch our videos on YouTube." },
 ] as const
 
 const WAVE_SPRING = { stiffness: 360, damping: 22, mass: 0.28 }

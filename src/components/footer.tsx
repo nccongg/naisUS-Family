@@ -29,7 +29,7 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
               <Terminal className="h-3.5 w-3.5" />
               naisus.family
             </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">Một team công nghệ cùng xây dựng sản phẩm, chia sẻ kiến thức và kể những câu chuyện hậu trường.</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">A tech team building products, sharing knowledge, and telling stories from behind the scenes.</p>
             <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground">
               <li>
                 <Link href="/" className="hover:text-primary transition-colors">
@@ -140,7 +140,7 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
                 Open Feedback Form →
               </Link>
               <p className="text-xs italic text-muted-foreground">
-                &quot;Report bugs — chúng tôi sẽ sửa… sớm thôi.&quot;
+                &quot;Report a bug or send us your feedback.&quot;
               </p>
             </div>
           </div>
@@ -150,7 +150,7 @@ export function Footer({ social = DEFAULT_SITE_SOCIAL }: { social?: SiteSocialLi
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} NaisUS Family — Made with care.</p>
           <p className="font-mono text-[11px] text-muted-foreground/80">
-            STATUS: <span className="text-primary">ONLINE</span> · VIBE_CHECK: PASSED
+            STATUS: <span className="text-primary">ONLINE</span> · SERVICE: AVAILABLE
           </p>
         </div>
       </div>

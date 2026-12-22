@@ -5,231 +5,42 @@ const prisma = new PrismaClient()
 async function main() {
   console.log('Seeding database...')
 
-  // Create sample blog posts
   const posts = [
     {
       title: "Welcome to NaisUS Family!",
       slug: "welcome-to-naisus-family",
-      content: `# Welcome to NaisUS Family!
-
-Chào mừng bạn đến với NaisUS Family - nơi team chia sẻ kiến thức công nghệ và trải nghiệm xây dựng sản phẩm.
-
-## Chúng tôi là ai?
-
-Chúng tôi là một nhóm developers, designers, và những người yêu công nghệ nhưng không quá nghiêm túc về cuộc sống. Ở đây bạn sẽ tìm thấy:
-
-- Những bài blog về tech
-- Những câu chuyện vui vẻ về cuộc sống dev
-- Đôi khi là những tips hữu ích (hoặc không hữu ích lắm)
-
-## Tại sao lại là "NaisUS"?
-
-Đó là một câu chuyện dài... và chúng tôi sẽ kể sau. Hiện tại, hãy tận hưởng những nội dung mà chúng tôi tạo ra!
-
----
-
-*Made with care*`,
-      excerpt: "Chào mừng bạn đến với NaisUS Family - nơi team chia sẻ kiến thức công nghệ và sản phẩm.",
+      content: `# Welcome to NaisUS Family!\n\nWe are a group of developers, designers, and technology enthusiasts. Here you will find notes about technology, project updates, and lessons from the products we build together.\n\n## What We Do\n\nWe learn through practice, collaborate on useful projects, and share what we discover along the way.`,
+      excerpt: "Meet the team sharing technology, project stories, and the things we learn along the way.",
     },
     {
-      title: "React Hooks: Tại sao useEffect chạy 2 lần?",
+      title: "React Hooks: Why Does useEffect Run Twice?",
       slug: "react-useeffect-runs-twice",
-      content: `# React Hooks: Tại sao useEffect chạy 2 lần?
-
-Câu hỏi muôn thuở của mọi React developer mới bắt đầu: **Tại sao useEffect của tôi chạy 2 lần?**
-
-## Câu trả lời ngắn gọn
-
-Đó là **feature, không phải bug!** React 18+ chạy effects 2 lần trong development mode để giúp bạn phát hiện side effects không mong muốn.
-
-## Tại sao lại như vậy?
-
-React muốn đảm bảo rằng component của bạn có thể:
-- Mount → Unmount → Mount lại mà không bị lỗi
-- Xử lý cleanup functions đúng cách
-- Tránh memory leaks
-
-## Làm thế nào để fix?
-
-Thực ra không cần "fix" vì nó chỉ xảy ra trong development. Trong production, nó chỉ chạy 1 lần.
-
-Nhưng nếu bạn muốn test trong dev mode, bạn có thể:
-- Sử dụng \`useEffect\` với dependency array đúng cách
-- Implement cleanup functions
-- Hoặc... đơn giản là chấp nhận nó! 😄
-
----
-
-*Happy coding!*`,
-      excerpt: "Câu hỏi muôn thuở của mọi React developer. Spoiler: Đó là feature, không phải bug!",
+      content: `# React Hooks: Why Does useEffect Run Twice?\n\nA common question from React beginners: why does my effect run twice?\n\n## The short answer\n\nIn React 18+, Strict Mode may run effects an extra time in development to help reveal unsafe side effects. This is expected behavior, not a production bug.\n\n## What should you do?\n\nMake effects safe to start and clean up. Check that your dependencies are correct, and return a cleanup function when the effect creates subscriptions or other resources.\n\nIn production, this extra development check does not happen. Happy coding!`,
+      excerpt: "Why React may run an effect twice in development, and how to make your effects safe.",
     },
     {
-      title: "Next.js 14: App Router là gì?",
+      title: "Next.js 14: What Is the App Router?",
       slug: "nextjs-14-app-router",
-      content: `# Next.js 14: App Router là gì?
-
-Next.js 14 giới thiệu **App Router** - một cách mới để xây dựng ứng dụng React với Next.js.
-
-## App Router vs Pages Router
-
-### Pages Router (cũ)
-- File-based routing với \`pages/\` directory
-- Dễ hiểu, dễ bắt đầu
-- Đã được sử dụng rộng rãi
-
-### App Router (mới)
-- File-based routing với \`app/\` directory
-- Hỗ trợ React Server Components
-- Layouts và nested routes tốt hơn
-- Streaming và Suspense built-in
-
-## Tại sao nên dùng App Router?
-
-1. **Server Components**: Render trên server, giảm bundle size
-2. **Better Performance**: Streaming, partial rendering
-3. **Improved DX**: Layouts, loading states, error boundaries
-
-## Migration
-
-Nếu bạn đang dùng Pages Router, không cần vội migrate. Pages Router vẫn được support và sẽ tiếp tục được maintain.
-
----
-
-*App Router hay Pages Router? Cả hai đều tốt!*`,
-      excerpt: "Hướng dẫn từng bước để hiểu App Router, hoặc ít nhất là giả vờ hiểu.",
+      content: `# Next.js 14: What Is the App Router?\n\nThe App Router is Next.js's file-based routing system built around React Server Components. It supports layouts, nested routes, streaming, and loading states.\n\n## App Router and Pages Router\n\nThe Pages Router uses files in the `pages/` directory and remains a supported way to build Next.js apps. The App Router uses the `app/` directory and adds nested layouts and server components.\n\n## Should you migrate?\n\nYou do not need to rush. Both routers work; choose based on your project needs and migrate when the App Router features are useful to you.`,
+      excerpt: "A practical introduction to the Next.js App Router, its features, and when to use it.",
     },
     {
-      title: "TypeScript: Khi nào thì dùng 'any'?",
+      title: "TypeScript: When Should You Use 'any'?",
       slug: "typescript-when-to-use-any",
-      content: `# TypeScript: Khi nào thì dùng 'any'?
-
-Câu trả lời ngắn gọn: **Không bao giờ.** Nhưng đôi khi bạn vẫn làm thế.
-
-## Tại sao 'any' là xấu?
-
-\`any\` loại bỏ tất cả lợi ích của TypeScript:
-- Mất type safety
-- Mất autocomplete
-- Mất compile-time error checking
-
-## Khi nào bạn có thể dùng 'any'?
-
-Thực ra... không nên dùng. Nhưng nếu bạn **thực sự** cần:
-
-1. **\`unknown\`** - Type-safe alternative
-2. **Type assertions** - \`as Type\`
-3. **Generics** - \`<T>\`
-
-## Best Practices
-
-\`\`\`typescript
-// ❌ Bad
-function processData(data: any) {
-  return data.value
-}
-
-// ✅ Good
-function processData<T>(data: T): T {
-  return data
-}
-
-// ✅ Better
-function processData<T extends { value: unknown }>(data: T): T['value'] {
-  return data.value
-}
-\`\`\`
-
----
-
-*Type safety > Convenience*`,
-      excerpt: "Câu trả lời: Không bao giờ. Nhưng đôi khi bạn vẫn làm thế.",
+      content: `# TypeScript: When Should You Use 'any'?\n\nThe short answer is: rarely. The `any` type disables checking for a value, which also removes useful editor hints and compile-time feedback.\n\n## Try these options first\n\n- Use `unknown` when the type is not known yet, then narrow it before use.\n- Use a type assertion only when you have evidence the value has that type.\n- Use generics when a function should preserve the type it receives.\n\n```typescript\nfunction identity<T>(value: T): T {\n  return value\n}\n```\n\nPrefer the narrowest type that accurately describes your data.`,
+      excerpt: "Why 'any' weakens TypeScript and what to use when a value's type is not yet known.",
     },
     {
-      title: "Docker: Container là gì?",
+      title: "Docker: What Is a Container?",
       slug: "docker-containers-explained",
-      content: `# Docker: Container là gì?
-
-Docker containers đã trở thành một phần không thể thiếu trong modern development workflow.
-
-## Container là gì?
-
-Container là một cách để đóng gói ứng dụng cùng với tất cả dependencies của nó vào một "package" có thể chạy ở bất kỳ đâu.
-
-## Tại sao lại quan trọng?
-
-- **Consistency**: Chạy giống nhau ở mọi môi trường
-- **Isolation**: Mỗi container độc lập
-- **Portability**: Chạy trên bất kỳ máy nào có Docker
-
-## Docker vs Virtual Machine
-
-- **VM**: Nặng, chậm, cần nhiều resources
-- **Container**: Nhẹ, nhanh, chia sẻ OS kernel
-
-## Basic Commands
-
-\`\`\`bash
-# Build image
-docker build -t my-app .
-
-# Run container
-docker run -p 3000:3000 my-app
-
-# List containers
-docker ps
-\`\`\`
-
----
-
-*Containerize everything!*`,
-      excerpt: "Giải thích Docker bằng ngôn ngữ đơn giản nhất có thể. Hoặc ít nhất là cố gắng.",
+      content: `# Docker: What Is a Container?\n\nA container packages an application with the files and dependencies it needs to run. This helps the app behave consistently across development, testing, and production environments.\n\n## Containers and virtual machines\n\nVirtual machines include a full guest operating system. Containers share the host kernel, so they are often smaller and start faster.\n\n## Why use containers?\n\nContainers can make deployments more repeatable, isolate application processes, and simplify moving workloads between compatible environments. They are useful tools, though they do not remove the need to manage security and configuration.`,
+      excerpt: "A simple introduction to Docker containers, how they differ from virtual machines, and why teams use them.",
     },
     {
-      title: "CI/CD: Tự động hóa deployment",
+      title: "CI/CD: Automating Your Delivery Pipeline",
       slug: "cicd-automation",
-      content: `# CI/CD: Tự động hóa deployment
-
-CI/CD (Continuous Integration/Continuous Deployment) giúp bạn deploy code nhanh hơn và an toàn hơn.
-
-## CI/CD là gì?
-
-- **CI**: Tự động test và build code mỗi khi có commit
-- **CD**: Tự động deploy code đã được test lên production
-
-## Lợi ích
-
-1. **Faster Releases**: Deploy nhanh hơn
-2. **Fewer Bugs**: Tự động test trước khi deploy
-3. **Better Quality**: Code được review và test tự động
-
-## Popular Tools
-
-- **GitHub Actions**: Built-in với GitHub
-- **GitLab CI**: Built-in với GitLab
-- **Jenkins**: Self-hosted
-- **CircleCI**: Cloud-based
-
-## Basic GitHub Actions Example
-
-\`\`\`yaml
-name: Deploy
-on:
-  push:
-    branches: [main]
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - run: npm install
-      - run: npm test
-      - run: npm run build
-\`\`\`
-
----
-
-*Automate everything!*`,
-      excerpt: "Những câu chuyện về CI/CD pipeline và những lần nó làm bạn khóc.",
+      content: `# CI/CD: Automating Your Delivery Pipeline\n\nContinuous integration and delivery help teams validate and ship code through a repeatable process.\n\n## The basics\n\n- **Continuous integration (CI)** runs checks when code changes are committed.\n- **Continuous delivery (CD)** prepares validated changes for release.\n\n## Why teams use CI/CD\n\nAutomated checks can catch issues earlier, make releases more consistent, and reduce repetitive work. A useful pipeline starts with the checks that matter most to your project, then grows as the team learns.`,
+      excerpt: "How CI/CD pipelines help teams validate changes and ship software more consistently.",
     },
   ]
 
@@ -242,14 +53,14 @@ jobs:
   }
 
   const members = [
-    { id: 1, name: "C", role: "Head of intern - Full Snake Development", bio: "Xếp của các loại intern. Chuyên viết code như rắn bò, nhưng code vẫn chạy được... đôi khi.", avatar: "/images/members/meme-rong-3-dau.jpg", social: { tiktok: "https://tiktok.com", facebook: "https://facebook.com" }, sortOrder: 1 },
-    { id: 2, name: "N", role: "Intern lắc cắc - Content Engineer", bio: "Chuyên tạo content nhưng đôi khi content tạo ra chính mình cũng không hiểu.", avatar: "/images/members/meme-rong-3-dau.jpg", social: { instagram: "https://instagram.com", youtube: "https://youtube.com" }, sortOrder: 2 },
-    { id: 3, name: "H", role: "HR-Designer - Thư kí intern", bio: "Làm HR, làm Designer, làm Thư kí... tất cả đều ở mức intern nhưng vẫn hoàn thành tốt công việc.", avatar: "/images/members/meme-rong-3-dau.jpg", social: { tiktok: "https://tiktok.com", instagram: "https://instagram.com" }, sortOrder: 3 },
+    { id: 1, name: "C", role: "Development Lead", bio: "Leads the development team and supports members as they build and maintain projects.", avatar: "/images/members/meme-rong-3-dau.jpg", social: { tiktok: "https://tiktok.com", facebook: "https://facebook.com" }, sortOrder: 1 },
+    { id: 2, name: "N", role: "Content Engineer", bio: "Develops and maintains content across the team's communication channels.", avatar: "/images/members/meme-rong-3-dau.jpg", social: { instagram: "https://instagram.com", youtube: "https://youtube.com" }, sortOrder: 2 },
+    { id: 3, name: "H", role: "HR and Design", bio: "Supports team operations and creates design assets for our projects.", avatar: "/images/members/meme-rong-3-dau.jpg", social: { tiktok: "https://tiktok.com", instagram: "https://instagram.com" }, sortOrder: 3 },
   ]
   for (const member of members) {
     await prisma.member.upsert({ where: { id: member.id }, update: {}, create: { ...member, social: JSON.stringify(member.social) } })
   }
-  await prisma.siteProfile.upsert({ where: { id: 1 }, update: {}, create: { id: 1, displayName: "NaisUS Family", bio: "Một gia đình tech nhưng gà :))))" } })
+  await prisma.siteProfile.upsert({ where: { id: 1 }, update: {}, create: { id: 1, displayName: "NaisUS Family", bio: "A technology team learning and building together." } })
 
   console.log('Seeding completed!')
 }
@@ -262,4 +73,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect()
   })
-

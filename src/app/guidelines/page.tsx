@@ -19,45 +19,44 @@ export default function GuidelinesPage() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">Welcome to NaisUS Family!</h2>
           <p className="text-muted-foreground">
-            Chúng tôi là một cộng đồng tech với tinh thần vui vẻ và meme. 
-            Để giữ cho không gian này tích cực và thân thiện, vui lòng tuân thủ các nguyên tắc sau:
+            NaisUS Family is a technology community. To keep this space positive and welcoming, please follow these guidelines:
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">1. Be Respectful</h2>
           <p className="text-muted-foreground">
-            Tôn trọng tất cả mọi người trong cộng đồng, bất kể trình độ, kinh nghiệm hay background.
+            Treat everyone in the community with respect, regardless of their skill level, experience, or background.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">2. Share Knowledge</h2>
           <p className="text-muted-foreground">
-            Chia sẻ kiến thức và kinh nghiệm của bạn. Mọi người đều có thể học hỏi lẫn nhau!
+            Share your knowledge and experience. Everyone has something to learn from one another!
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold mb-4">3. Keep It Fun</h2>
+          <h2 className="text-2xl font-semibold mb-4">3. Communicate Thoughtfully</h2>
           <p className="text-muted-foreground">
-            Chúng tôi yêu thích meme và humor, nhưng hãy đảm bảo nó không làm tổn thương ai cả.
+            Keep discussions constructive and make sure your contributions do not target or demean others.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">4. No Spam or Self-Promotion</h2>
           <p className="text-muted-foreground">
-            Tránh spam và quảng cáo quá mức. Chia sẻ dự án của bạn là tốt, nhưng đừng lạm dụng.
+            Avoid spam and excessive promotion. Sharing your projects is welcome; just do not overdo it.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">5. Report Issues</h2>
           <p className="text-muted-foreground">
-            Nếu bạn thấy hành vi không phù hợp, vui lòng{" "}
+            If you see inappropriate behavior, please{" "}
             <Link href="/contact" className="text-primary hover:underline">
-              liên hệ với chúng tôi
+              contact us
             </Link>
             .
           </p>
@@ -65,7 +64,7 @@ export default function GuidelinesPage() {
 
         <section className="bg-card border border-border rounded-lg p-6">
           <h2 className="text-2xl font-semibold mb-4">Remember</h2>
-          <p className="text-lg text-muted-foreground italic">Hãy tôn trọng nhau, chia sẻ kiến thức và giữ cho cộng đồng luôn tích cực.</p>
+          <p className="text-lg text-muted-foreground italic">Respect one another, share knowledge, and help keep the community positive.</p>
         </section>
       </div>
 

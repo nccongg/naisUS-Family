@@ -19,41 +19,41 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">1. Information We Collect</h2>
           <p className="text-muted-foreground">
-            Chúng tôi thu thập thông tin khi bạn sử dụng website của chúng tôi, bao gồm:
+            We collect information when you use our website, including:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-            <li>Thông tin bạn cung cấp khi liên hệ với chúng tôi</li>
-            <li>Dữ liệu sử dụng website (cookies, analytics)</li>
-            <li>Thông tin từ các form bạn điền</li>
+            <li>Information you provide when contacting us</li>
+            <li>Website usage data (cookies and analytics)</li>
+            <li>Information submitted through forms</li>
           </ul>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">2. How We Use Your Information</h2>
           <p className="text-muted-foreground">
-            Chúng tôi sử dụng thông tin để:
+            We use this information to:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-            <li>Cải thiện trải nghiệm người dùng</li>
-            <li>Phản hồi các yêu cầu và câu hỏi của bạn</li>
-            <li>Gửi thông tin cập nhật về website (nếu bạn đồng ý)</li>
+            <li>Improve the visitor experience</li>
+            <li>Respond to your requests and questions</li>
+            <li>Send website updates, if you have opted in</li>
           </ul>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">3. Data Protection</h2>
           <p className="text-muted-foreground">
-            Chúng tôi cam kết bảo vệ thông tin cá nhân của bạn và không chia sẻ với bên thứ ba 
-            mà không có sự đồng ý của bạn.
+            We work to protect your personal information and do not share it with third parties
+            without your consent.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">4. Contact Us</h2>
           <p className="text-muted-foreground">
-            Nếu bạn có câu hỏi về Privacy Policy, vui lòng liên hệ với chúng tôi qua{" "}
+            If you have questions about this Privacy Policy, please contact us through our{" "}
             <Link href="/contact" className="text-primary hover:underline">
-              form liên hệ
+              contact form
             </Link>
             .
           </p>

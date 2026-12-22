@@ -11,16 +11,16 @@ const techCategories = [
     icon: Code,
     posts: [
       {
-        title: "React Hooks: Tại sao useEffect chạy 2 lần?",
-        description: "Câu hỏi muôn thuở của mọi React developer. Spoiler: Đó là feature, không phải bug!",
+        title: "React Hooks: Why Does useEffect Run Twice?",
+        description: "Understand why React Strict Mode may run effects more than once during development.",
       },
       {
-        title: "Next.js 14: App Router là gì và tại sao nó làm bạn đau đầu?",
-        description: "Hướng dẫn từng bước để hiểu App Router, hoặc ít nhất là giả vờ hiểu.",
+        title: "Next.js 14: What Is the App Router, and Why Is It Confusing?",
+        description: "An introduction to the Next.js App Router and its key features.",
       },
       {
-        title: "TypeScript: Khi nào thì dùng 'any'?",
-        description: "Câu trả lời: Không bao giờ. Nhưng đôi khi bạn vẫn làm thế.",
+        title: "TypeScript: When Should You Use 'any'?",
+        description: "The answer: never. But sometimes we all do it anyway.",
       },
     ],
   },
@@ -30,12 +30,12 @@ const techCategories = [
     icon: Smartphone,
     posts: [
       {
-        title: "Flutter vs React Native: Cuộc chiến không hồi kết",
-        description: "So sánh hai framework mobile phổ biến nhất. Kết luận: Cả hai đều tốt, chọn cái nào bạn thích.",
+        title: "Flutter vs React Native: The Never-Ending Debate",
+        description: "A comparison of two popular mobile frameworks. Both are good; choose the one you like.",
       },
       {
-        title: "iOS Development: Tại sao Xcode lại phức tạp đến thế?",
-        description: "Một câu chuyện về việc build app iOS và những giọt nước mắt.",
+        title: "iOS Development: Why Is Xcode So Complicated?",
+        description: "A story about building an iOS app and shedding a few tears along the way.",
       },
     ],
   },
@@ -45,12 +45,12 @@ const techCategories = [
     icon: Brain,
     posts: [
       {
-        title: "ChatGPT: Bạn có đang dùng nó để code không?",
-        description: "Sự thật về việc developers dùng AI để code. Spoiler: Tất cả chúng ta đều làm thế.",
+        title: "ChatGPT: Are You Using It to Code?",
+        description: "The truth about developers using AI to code. Spoiler: we all do it.",
       },
       {
-        title: "Machine Learning: Train model đầu tiên của bạn",
-        description: "Hướng dẫn train model phân loại mèo và chó. Tỷ lệ thành công: 50%.",
+        title: "Machine Learning: Train Your First Model",
+        description: "Train a model to tell cats from dogs. Expected accuracy: 50%.",
       },
     ],
   },
@@ -60,12 +60,12 @@ const techCategories = [
     icon: Server,
     posts: [
       {
-        title: "Docker: Container là gì và tại sao nó lại quan trọng?",
-        description: "Giải thích Docker bằng ngôn ngữ đơn giản nhất có thể. Hoặc ít nhất là cố gắng.",
+        title: "Docker: What Are Containers, and Why Do They Matter?",
+        description: "Docker explained in the simplest terms possible. We will at least try.",
       },
       {
-        title: "CI/CD: Tự động hóa deployment và những lỗi thường gặp",
-        description: "Những câu chuyện về CI/CD pipeline và những lần nó làm bạn khóc.",
+        title: "CI/CD: Deployment Automation and Common Pitfalls",
+        description: "Learn how CI/CD pipelines help teams validate and deliver software.",
       },
     ],
   },
@@ -152,7 +152,7 @@ export function TechExplorer() {
                           </p>
                         </div>
                         <p className="border-t border-white/[0.08] pt-3 font-mono text-xs italic text-muted-foreground">
-                          Coming soon... hoặc không.
+                          More information coming soon.
                         </p>
                       </div>
                     </SpotlightCard>

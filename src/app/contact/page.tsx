@@ -39,10 +39,10 @@ export default function ContactPage() {
         setIsSubmitted(true)
         setFormData({ name: "", email: "", message: "", isHuman: false })
       } else {
-        alert("Có lỗi xảy ra. Vui lòng thử lại sau.")
+        alert("Something went wrong. Please try again later.")
       }
     } catch {
-      alert("Có lỗi xảy ra. Vui lòng thử lại sau.")
+      alert("Something went wrong. Please try again later.")
     } finally {
       setIsSubmitting(false)
     }
@@ -51,9 +51,9 @@ export default function ContactPage() {
   return (
     <div className="container max-w-5xl py-12">
       <PageHeroHeader
-        eyebrow="CONTACT // VIBE CHECK"
+        eyebrow="CONTACT"
         title="Contact Us"
-        description="Contact us for collabs, donations, or bug reports. We will respond as soon as possible."
+        description="Contact us about collaborations, questions, or technical issues. We will respond as soon as possible."
         badge="response_time: maybe"
       />
 
@@ -91,7 +91,7 @@ export default function ContactPage() {
                   </p>
                   <h2 className="mt-1 font-display text-xl font-bold">Email the Lab</h2>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Send an email directly if you want to collaborate, donate, or report a bug.
+                    Email us directly about collaborations, questions, or technical issues.
                   </p>
                 </div>
                 <a
@@ -107,15 +107,15 @@ export default function ContactPage() {
               <div className="space-y-4">
                 <div className="flex items-center gap-2 font-mono text-xs text-primary">
                   <Terminal className="h-4 w-4" />
-                  vibe-protocol.sh
+                  contact-status.sh
                 </div>
                 <div className="space-y-2 rounded-xl border border-white/10 bg-[#111116]/90 p-4 font-mono text-xs">
                   <p className="text-muted-foreground">
                     <span className="text-primary">$</span> ping naisUSfamily@gmail.com
                   </p>
-                  <p className="text-foreground">status: listening for good vibes</p>
+                  <p className="text-foreground">status: available for inquiries</p>
                   <p className="text-muted-foreground">
-                    &quot;Report bugs — chúng tôi sẽ sửa… sớm thôi.&quot;
+                    &quot;We welcome your questions and feedback.&quot;
                   </p>
                 </div>
               </div>
@@ -138,7 +138,7 @@ export default function ContactPage() {
                     <Label htmlFor="name">Name</Label>
                     <Input
                       id="name"
-                      placeholder="Tên của bạn"
+                      placeholder="Your name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="border-white/10 bg-background/60"
@@ -164,7 +164,7 @@ export default function ContactPage() {
                   <Label htmlFor="message">Message</Label>
                   <Textarea
                     id="message"
-                    placeholder="Viết tin nhắn của bạn ở đây..."
+                    placeholder="Write your message here..."
                     rows={6}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -183,7 +183,7 @@ export default function ContactPage() {
                     required
                   />
                   <Label htmlFor="isHuman" className="cursor-pointer text-sm font-normal">
-                    Tôi là robot nếu tôi không click.
+                    I am a robot if I don&apos;t check this.
                   </Label>
                 </div>
 
@@ -193,7 +193,7 @@ export default function ContactPage() {
                   className="w-full rounded-full bg-primary font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-primary/40"
                 >
                   {isSubmitting ? (
-                    "Đang gửi..."
+                    "Sending..."
                   ) : (
                     <>
                       <Send className="mr-2 h-4 w-4" />

@@ -12,7 +12,7 @@ export default function TechPage() {
       <PageHeroHeader
         eyebrow="TECH CORNER"
         title="Tech Corner"
-        description="Những tips về tech mà thg đell nào cũng biết rồi!"
+        description="Explore practical topics in web, mobile, AI, and DevOps."
         badge="4 domains · 9 topics"
       />
       <TechExplorer />

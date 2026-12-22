@@ -22,11 +22,11 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://naisus.family"),
   title: "NaisUS Family | Team, Tech & Creative Projects",
-  description: "NaisUS Family là một nhóm công nghệ sáng tạo. Gặp gỡ thành viên, đọc bài viết và khám phá sản phẩm của team.",
+  description: "NaisUS Family is a creative technology team. Meet our members, read our posts, and explore what we build.",
   keywords: ["NaisUS", "Family", "Tech", "Blog", "Vietnamese"],
   openGraph: {
     title: "NaisUS Family | Team, Tech & Creative Projects",
-    description: "Gặp gỡ team NaisUS Family, đọc bài viết công nghệ và khám phá sản phẩm chúng tôi xây dựng.",
+    description: "Meet the NaisUS Family team, read about technology, and explore the products we build.",
     url: "/",
     siteName: "NaisUS Family",
     locale: "vi_VN",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "NaisUS Family | Team, Tech & Creative Projects",
-    description: "Gặp gỡ team NaisUS Family và khám phá nội dung, sản phẩm công nghệ của chúng tôi.",
+    description: "Meet the NaisUS Family team and explore our content and technology projects.",
     images: ["/images/banner.jpg"],
   },
   icons: {

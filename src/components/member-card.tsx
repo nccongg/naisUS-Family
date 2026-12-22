@@ -24,7 +24,7 @@ interface MemberCardProps {
 }
 
 export function MemberCard({ member, footer, hoverEffect = true }: MemberCardProps) {
-  // Nếu là ảnh rồng 3 đầu, cần crop theo vị trí
+  // Crop the three-headed dragon image to the right position.
   const isDragonImage = member.avatar?.includes("meme-rong-3-dau")
 
   const getDragonTransform = () => {

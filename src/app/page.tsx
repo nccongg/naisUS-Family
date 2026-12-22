@@ -48,8 +48,8 @@ const fallbackMembers = [
   {
     id: "1",
     name: "C",
-    role: "Head of intern - Full Snake Development",
-    bio: "Xếp của các loại intern. Chuyên viết code như rắn bò, nhưng code vẫn chạy được... đôi khi.",
+    role: "Development Lead",
+    bio: "Leads the development team and supports members as they build and maintain projects.",
     avatar: "/images/members/meme-rong-3-dau.jpg",
     social: {
       tiktok: "https://tiktok.com",
@@ -59,8 +59,8 @@ const fallbackMembers = [
   {
     id: "2",
     name: "N",
-    role: "Intern lắc cắc - Content Engineer",
-    bio: "Chuyên tạo content nhưng đôi khi content tạo ra chính mình cũng không hiểu.",
+    role: "Content Engineer",
+    bio: "Develops and maintains content across the team's communication channels.",
     avatar: "/images/members/meme-rong-3-dau.jpg",
     social: {
       instagram: "https://instagram.com",
@@ -70,8 +70,8 @@ const fallbackMembers = [
   {
     id: "3",
     name: "H",
-    role: "HR-Designer - Thư kí intern",
-    bio: "Làm HR, làm Designer, làm Thư kí... tất cả đều ở mức intern nhưng vẫn hoàn thành tốt công việc.",
+    role: "HR and Design",
+    bio: "Supports team operations and creates design assets for our projects.",
     avatar: "/images/members/meme-rong-3-dau.jpg",
     social: {
       tiktok: "https://tiktok.com",
@@ -257,10 +257,10 @@ export default async function Home() {
                     )}
                   </div>
                   <h2 className="font-display text-2xl font-bold md:text-3xl">
-                    Gia đình dev hít đất 100 cái, code bằng niềm tin.
+                    A developer family doing 100 push-ups and coding on pure belief.
                   </h2>
                   <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
-                    Chào mừng đến với NaisUS Family! Chúng tôi là bố của các bạn, các bạn là con của chúng tôi. Trong mindset của chúng tôi, chúng tôi luôn đặt chúng tôi ở trên tất cả mọi người, tức là chúng tôi dell sợ thằng nào hết. Trên thế giới này được mấy thg dev hít đất được 100 cái, nên chúng tôi là số 1.
+                    Welcome to NaisUS Family! We are your dads, and you are our kids. In our minds, we are above everyone else, which means we are afraid of nobody. How many developers in the world can do 100 push-ups? Exactly. We are number one.
                   </p>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default async function Home() {
                   </div>
                   <div className="rounded-xl border border-white/10 bg-background/50 p-3">
                     <p className="font-mono text-[11px] text-muted-foreground">BUGS FIXED</p>
-                    <p className="font-display text-2xl font-bold">Sớm thôi</p>
+                    <p className="font-display text-2xl font-bold">Coming soon</p>
                   </div>
                 </div>
               </div>
@@ -324,7 +324,7 @@ export default async function Home() {
                       {latestVlog ? latestVlog.title : "Watch NaisUS Vlogs"}
                     </h3>
                     <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
-                      {latestVlog?.description || "Khoảnh khắc hậu trường, meme và những pha xử lý cồng kềnh."}
+                      {latestVlog?.description || "Updates and highlights from the NaisUS Family team."}
                     </p>
                   </div>
                 </div>
@@ -351,7 +351,7 @@ export default async function Home() {
                       Web · Mobile · AI · DevOps
                     </h3>
                     <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
-                      Những tips về tech mà thg đell nào cũng biết rồi, nhưng đọc vẫn vui.
+                      Explore practical topics across web, mobile, AI, and DevOps.
                     </p>
                   </div>
                 </div>
@@ -375,10 +375,10 @@ export default async function Home() {
                       {"// Recruitment"}
                     </p>
                     <h3 className="mt-1 font-display text-lg font-bold">
-                      Không nhận đơn, chỉ nhận vibe
+                      Interested in collaborating?
                     </h3>
                     <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
-                      Gửi tin nhắn, góp ý hoặc báo bug cho team tại trang Contact.
+                      Contact our team to discuss a project, share feedback, or ask a question.
                     </p>
                   </div>
                 </div>
@@ -402,7 +402,7 @@ export default async function Home() {
               <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
                 This is the official website of NaisUS Family, we built it to showcase our team, blog posts, and projects. If you are interested in our work, feel free to explore and reach out to us.
               </p>
-              {/* <ul className="flex flex-wrap gap-2 pt-1" aria-label="Công nghệ sử dụng">
+              {/* <ul className="flex flex-wrap gap-2 pt-1" aria-label="Technologies used">
                 {["Next.js", "TypeScript", "Prisma", "Tailwind CSS"].map((technology) => (
                   <li key={technology} className="rounded-lg border border-white/10 bg-background/60 px-2.5 py-1 font-mono text-xs text-muted-foreground">
                     {technology}
@@ -411,7 +411,7 @@ export default async function Home() {
               </ul> */}
             </div>
             <Button asChild variant="outline" className="w-fit rounded-full">
-              <Link href="/contact">Trao đổi với team <ArrowUpRight className="ml-1.5 h-4 w-4" /></Link>
+              <Link href="/contact">Talk to the team <ArrowUpRight className="ml-1.5 h-4 w-4" /></Link>
             </Button>
           </div>
         </SpotlightCard>
@@ -478,13 +478,13 @@ export default async function Home() {
             <div className="relative z-10 mx-auto max-w-2xl space-y-5">
               <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-xs text-primary">
                 <Sparkles className="h-3.5 w-3.5" />
-                OPEN FOR VIBES
+                OPEN TO COLLABORATION
               </div>
               <h2 className="font-display text-3xl font-bold md:text-4xl">
                 Join The Family
               </h2>
               <p className="text-base text-muted-foreground md:text-lg">
-                Chúng tôi không nhận đơn, chỉ nhận vibe. Nếu thấy hợp tần số, nhắn cho tụi mình một câu nhé.
+                We welcome opportunities to collaborate. Get in touch to discuss an idea or project.
               </p>
               <div className="pt-2">
                 <Button

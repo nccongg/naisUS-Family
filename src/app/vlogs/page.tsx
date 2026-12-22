@@ -22,7 +22,7 @@ export default async function VlogsPage() {
       <PageHeroHeader
         eyebrow="VIDEO LOGS"
         title="Vlogs"
-        description="Watch what the family has been up to — từ hậu trường tới những pha tấu hài bất ngờ."
+        description="Watch what the family has been up to — from behind-the-scenes moments to unexpected comedy."
         badge={`${vlogs.length} videos`}
       />
 

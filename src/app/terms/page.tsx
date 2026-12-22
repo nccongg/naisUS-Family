@@ -19,43 +19,43 @@ export default function TermsPage() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">1. Acceptance of Terms</h2>
           <p className="text-muted-foreground">
-            Bằng việc truy cập và sử dụng website này, bạn đồng ý tuân thủ các điều khoản và điều kiện sau đây.
+            By accessing and using this website, you agree to follow these terms and conditions.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">2. Use of Website</h2>
           <p className="text-muted-foreground">
-            Bạn được phép:
+            You may:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-            <li>Truy cập và xem nội dung website</li>
-            <li>Chia sẻ link đến các bài viết</li>
-            <li>Sử dụng nội dung cho mục đích cá nhân, phi thương mại</li>
+            <li>Access and view website content</li>
+            <li>Share links to our posts</li>
+            <li>Use content for personal, non-commercial purposes</li>
           </ul>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">3. Intellectual Property</h2>
           <p className="text-muted-foreground">
-            Tất cả nội dung trên website này, bao gồm văn bản, hình ảnh, logo, và thiết kế, 
-            đều thuộc về NaisUS Family và được bảo vệ bởi luật bản quyền.
+            All content on this website, including text, images, logos, and design,
+            belongs to NaisUS Family and is protected by copyright law.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">4. Limitation of Liability</h2>
           <p className="text-muted-foreground">
-            NaisUS Family không chịu trách nhiệm về bất kỳ thiệt hại nào phát sinh từ việc sử dụng 
-            hoặc không thể sử dụng website này.
+            NaisUS Family is not liable for damages resulting from the use of, or inability to use,
+            this website.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">5. Changes to Terms</h2>
           <p className="text-muted-foreground">
-            Chúng tôi có quyền thay đổi các điều khoản này bất cứ lúc nào. 
-            Việc tiếp tục sử dụng website sau khi có thay đổi được coi là bạn đã chấp nhận các điều khoản mới.
+            We may change these terms at any time. Continuing to use the website after a change
+            means you accept the updated terms.
           </p>
         </section>
       </div>

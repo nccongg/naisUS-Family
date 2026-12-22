@@ -9,8 +9,8 @@ const members = [
   {
     id: "1",
     name: "C",
-    role: "Head of intern - Full Snake Development",
-    bio: "Xếp của các loại intern. Chuyên viết code như rắn bò, nhưng code vẫn chạy được... đôi khi.",
+    role: "Development Lead",
+    bio: "Leads the development team and supports members as they build and maintain projects.",
     avatar: "/images/members/meme-rong-3-dau.jpg",
     social: {
       tiktok: "https://tiktok.com",
@@ -20,8 +20,8 @@ const members = [
   {
     id: "2",
     name: "N",
-    role: "Intern lắc cắc - Content Engineer",
-    bio: "Chuyên tạo content nhưng đôi khi content tạo ra chính mình cũng không hiểu.",
+    role: "Content Engineer",
+    bio: "Develops and maintains content across the team's communication channels.",
     avatar: "/images/members/meme-rong-3-dau.jpg",
     social: {
       instagram: "https://instagram.com",
@@ -31,8 +31,8 @@ const members = [
   {
     id: "3",
     name: "H",
-    role: "HR-Designer - Thư kí intern",
-    bio: "Làm HR, làm Designer, làm Thư kí... tất cả đều ở mức intern nhưng vẫn hoàn thành tốt công việc.",
+    role: "HR and Design",
+    bio: "Supports team operations and creates design assets for our projects.",
     avatar: "/images/members/meme-rong-3-dau.jpg",
     social: {
       tiktok: "https://tiktok.com",
@@ -51,7 +51,7 @@ const getMemberPageData = unstable_cache(async () => {
 
 export const metadata = {
   title: "Members - NaisUS Family",
-  description: "Gặp gỡ các thành viên, tìm hiểu vai trò và kết nối với team NaisUS Family.",
+  description: "Meet the members, learn about their roles, and connect with the NaisUS Family team.",
 }
 
 export default async function MembersPage() {
@@ -87,7 +87,7 @@ export default async function MembersPage() {
       <PageHeroHeader
         eyebrow="THE SQUAD"
         title="Meet the Family"
-        description="Tìm hiểu các thành viên, vai trò và những điều mỗi người đóng góp cho team."
+        description="Meet the members, explore their roles, and see what each person brings to the team."
         badge={`${visibleMembers.length} active members`}
       />
 

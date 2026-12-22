@@ -18,7 +18,7 @@ export function ShareButtons({ title }: ShareButtonsProps) {
   const copyToClipboard = () => {
     if (typeof window !== "undefined") {
       navigator.clipboard.writeText(shareUrl)
-      alert("Link đã được copy!")
+      alert("Link copied!")
     }
   }
 

@@ -29,7 +29,7 @@ export default async function BlogPage() {
       <PageHeroHeader
         eyebrow="FIELD NOTES"
         title="Blog"
-        description="Những bài viết về tech, cuộc sống, và đôi khi là những thứ không liên quan gì cả."
+        description="Notes on technology, life, and occasionally things that have nothing to do with either."
         badge={`${posts.length} published`}
       />
       <BlogGrid posts={posts} />
