@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { PointerGlow } from "@/components/pointer-glow"
 import type { SiteSocialLinks } from "@/lib/site-profile"
 
 export function SiteShell({ children, social }: { children: React.ReactNode; social?: SiteSocialLinks }) {
@@ -11,6 +12,7 @@ export function SiteShell({ children, social }: { children: React.ReactNode; soc
 
   return (
     <div className="relative min-h-screen flex flex-col">
+      <PointerGlow />
       {!isAdmin && (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <div className="absolute inset-0 bg-cyber-grid opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_80%)]" />

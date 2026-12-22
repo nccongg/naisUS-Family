@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { motion } from "framer-motion"
 import { MemberCard } from "./member-card"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -56,35 +57,58 @@ export function MemberCarousel({ members, autoPlayInterval = 3500 }: MemberCarou
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Carousel Stage */}
-      <div className="relative flex h-[500px] w-full max-w-[680px] items-center justify-center">
+      <div className="relative flex h-[500px] w-full max-w-[680px] items-center justify-center [perspective:1200px] [transform-style:preserve-3d]">
         {members.length > 1 && (
-          <div
-            className="hidden sm:block absolute left-2 cursor-pointer transition-all duration-500 ease-out"
-            style={{ transform: "scale(0.84)", opacity: 0.45, zIndex: 1 }}
+          <motion.div
+            role="button"
+            tabIndex={0}
+            aria-label={`View previous member: ${members[prevIndex].name}`}
+            className="absolute left-1/2 top-1/2 z-0 hidden w-[270px] -translate-y-1/2 cursor-pointer sm:block"
+            animate={{ x: -205, y: "-50%", rotateY: 32, rotateZ: -2, scale: 0.82, opacity: 0.56 }}
+            transition={{ type: "spring", stiffness: 130, damping: 20, mass: 0.9 }}
+            style={{ marginLeft: -135, transformStyle: "preserve-3d" }}
             onClick={goToPrev}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                goToPrev()
+              }
+            }}
           >
-            <div className="pointer-events-none w-[270px]">
-              <MemberCard member={members[prevIndex]} hoverEffect={false} />
-            </div>
-          </div>
+            <div className="pointer-events-none"><MemberCard member={members[prevIndex]} hoverEffect={false} /></div>
+          </motion.div>
         )}
 
-        <div
-          className="relative z-10 w-full max-w-[330px] px-2 transition-all duration-500 ease-out sm:px-0"
+        <motion.div
+          key={members[currentIndex].id}
+          initial={{ rotateY: currentIndex % 2 === 0 ? -10 : 10, rotateZ: currentIndex % 2 === 0 ? -1 : 1, scale: 0.96, opacity: 0.65 }}
+          animate={{ rotateY: 0, rotateZ: 0, scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 150, damping: 22, mass: 0.85 }}
+          className="relative z-10 w-full max-w-[330px] px-2 sm:px-0"
+          style={{ transformStyle: "preserve-3d" }}
         >
           <MemberCard member={members[currentIndex]} />
-        </div>
+        </motion.div>
 
         {members.length > 1 && (
-          <div
-            className="hidden sm:block absolute right-2 cursor-pointer transition-all duration-500 ease-out"
-            style={{ transform: "scale(0.84)", opacity: 0.45, zIndex: 1 }}
+          <motion.div
+            role="button"
+            tabIndex={0}
+            aria-label={`View next member: ${members[nextIndex].name}`}
+            className="absolute left-1/2 top-1/2 z-0 hidden w-[270px] -translate-y-1/2 cursor-pointer sm:block"
+            animate={{ x: 205, y: "-50%", rotateY: -32, rotateZ: 2, scale: 0.82, opacity: 0.56 }}
+            transition={{ type: "spring", stiffness: 130, damping: 20, mass: 0.9 }}
+            style={{ marginLeft: -135, transformStyle: "preserve-3d" }}
             onClick={goToNext}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                goToNext()
+              }
+            }}
           >
-            <div className="pointer-events-none w-[270px]">
-              <MemberCard member={members[nextIndex]} hoverEffect={false} />
-            </div>
-          </div>
+            <div className="pointer-events-none"><MemberCard member={members[nextIndex]} hoverEffect={false} /></div>
+          </motion.div>
         )}
       </div>
 

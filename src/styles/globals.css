@@ -157,6 +157,17 @@
   .glow-primary-sm {
     box-shadow: 0 0 12px hsl(var(--primary) / 0.2);
   }
+
+  .pointer-glow {
+    display: none;
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    border: 1px solid hsl(var(--primary) / 0.65);
+    background: hsl(var(--primary) / 0.13);
+    box-shadow: 0 0 24px hsl(var(--primary) / 0.22);
+    transition: opacity 120ms ease;
+  }
   
   /* Text glow */
   .text-glow {
@@ -186,5 +197,15 @@
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .pointer-glow {
+    display: none !important;
+  }
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pointer-glow {
+    display: block;
   }
 }
